@@ -4,6 +4,11 @@
 </script>
 
 <section 
-class="w-screen h-screen bg-neutral-900">
+class="
+w-screen h-screen
+
+bg-neutral-900 text-neutral-100
+
+">
 <PlumberIDE/>
 </section>
