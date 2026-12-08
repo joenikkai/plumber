@@ -37,7 +37,7 @@ func main() {
 	// 'Mac' options tailor the application when running an macOS.
 	app := application.New(application.Options{
 		Name:        "plumber",
-		Description: "A demo of using raw HTML & CSS",
+		Description: "An app builder",
 		Services: []application.Service{
 			application.NewService(&GreetService{}),
 			application.NewService(&projetorganizer.ProjectOrganizer{}),
@@ -56,10 +56,12 @@ func main() {
 	// 'BackgroundColour' is the background colour of the window.
 	// 'URL' is the URL that will be loaded into the webview.
 	app.Window.NewWithOptions(application.WebviewWindowOptions{
-		Title: "Window 1",
+		Title: "plumber devel",
 		// Window sized to the golden ratio (1000 / 618 ≈ 1.618).
-		Width:  1000,
-		Height: 618,
+		Width:     1000,
+		Height:    618,
+		MinWidth:  1000,
+		MinHeight: 618,
 		Mac: application.MacWindow{
 			InvisibleTitleBarHeight: 50,
 			Backdrop:                application.MacBackdropTranslucent,
