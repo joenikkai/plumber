@@ -14,7 +14,7 @@ flex flex-col
 justify-between
 items-center
 
-box-border border border-neutral 
+box-border border border-neutral-800
 rounded-md
 
 py-2
