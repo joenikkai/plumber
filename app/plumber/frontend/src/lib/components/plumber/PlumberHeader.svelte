@@ -32,6 +32,7 @@ w-full h-fit
 
 z-10 
 shadow-md
+shadow-neutral-950
 
 p-2
 

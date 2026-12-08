@@ -1,4 +1,4 @@
-import { WORKSPACE_SNAPSHOT } from "$lib/models/constants.data";
+import { WORKSPACE } from "$lib/models/constants.data";
 import { FileText, GitGraph, Pen, Plus, Settings2, Vault } from "@lucide/svelte";
 import { StateNavigator } from "./index.svelte";
 import WorkspaceHome from "$lib/components/plumber/WorkspaceHome.svelte";
@@ -44,7 +44,7 @@ export class Workspace extends StateNavigator<WorkspaceState_t> {
             possible_states:WorkspaceStates,
             resource_map:ResourceMap,
             default_state:"home",
-            serialize_key:WORKSPACE_SNAPSHOT,
+            serialize_key:WORKSPACE,
         });
     }
 }
