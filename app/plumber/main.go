@@ -6,6 +6,7 @@ import (
 	"log"
 	"time"
 
+	projetorganizer "github.com/joenikkai/plumber/app/plumber/projectorganizer"
 	"github.com/wailsapp/wails/v3/pkg/application"
 )
 
@@ -39,6 +40,7 @@ func main() {
 		Description: "A demo of using raw HTML & CSS",
 		Services: []application.Service{
 			application.NewService(&GreetService{}),
+			application.NewService(&projetorganizer.ProjectOrganizer{}),
 		},
 		Assets: application.AssetOptions{
 			Handler: application.AssetFileServerFS(assets),
@@ -63,7 +65,15 @@ func main() {
 			Backdrop:                application.MacBackdropTranslucent,
 			TitleBar:                application.MacTitleBarHiddenInset,
 		},
-		BackgroundColour: application.NewRGB(6, 7, 15),
+		Linux: application.LinuxWindow{
+			WindowIsTranslucent: true,
+		},
+		Windows: application.WindowsWindow{
+			BackdropType: application.Acrylic,
+		},
+		Frameless:        true,
+		BackgroundType:   application.BackgroundTypeTransparent,
+		BackgroundColour: application.NewRGBA(17, 17, 17, 0),
 		URL:              "/",
 	})
 
