@@ -33,6 +33,7 @@ px-1
                     bg-transparent 
                     border-0
                     "
+                    onclick={() => workspace.Toggle(State)}
                     ><Icon class="size-6" stroke-width={1.5}/></Button>
             {/if}
         {/each}
@@ -43,5 +44,6 @@ px-1
     bg-transparent 
     border-0
     "
+    onclick={() => workspace.Toggle('settings')}
     ><Settigs2Icon class="size-6" stroke-width={1.5}/></Button>
 {/snippet}
