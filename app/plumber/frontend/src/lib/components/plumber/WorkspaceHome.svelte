@@ -56,7 +56,7 @@ class="w-full h-full flex gap-1">
     rounded-lg
     "
     title={NewProjectButton.text}><NewProjectButton.Icon/> <span>{NewProjectButton.text}</span></Button>
-    <div class="w-full h-fit flex gap-1">
+    <div class="w-full max-w-125 h-fit flex gap-1">
         {#each OtherActions as Action}
             <Button 
             class=" 
