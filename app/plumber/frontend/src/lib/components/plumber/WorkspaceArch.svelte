@@ -7,9 +7,9 @@
     import Input from '../ui/input/input.svelte';
 
     let bench:BenchArch = new BenchArch();
-    onMount(() => {bench.SerializeState()});
-    $effect(() => {bench.DeserializeState()});
-    onDestroy(() => {bench.DeserializeState()});
+    onMount(() => {bench.DeserializeState()});
+    $effect(() => {bench.SerializeState()});
+    onDestroy(() => {bench.SerializeState()});
     setContext(BENCH_ARCH,bench);
     let PlumberComponent = $derived(bench.GetComponent())
 </script>
