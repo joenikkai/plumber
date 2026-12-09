@@ -7,14 +7,6 @@
     let PlumberComponent = $derived(workspace.GetComponent())
 </script>
 <section
-class="
-w-fit h-full
-grow
-
-p-2 
-
-border border-neutral-800
-rounded-md 
-">
+class="w-full h-full">
     <PlumberComponent/>
 </section>
