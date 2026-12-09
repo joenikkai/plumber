@@ -9,13 +9,18 @@
     $effect(() => { gesso.SerializeState() });
     onDestroy(() => { gesso.SerializeState() });
     setContext(CVGESSO, gesso);
+
+    let PlumberComponent = $derived(gesso.GetComponent())
 </script>
 <section
 class="
 w-full h-full
 relative
+
+overflow-hidden
 ">
     {@render FloatingKit()}
+    {@render ActiveToolToggle()}
 </section>
 
 {#snippet FloatingKit()}
@@ -47,5 +52,17 @@ relative
             onclick={() => gesso.Toggle(State)}
             ><Icon/></Button>
         {/each}
+    </div>
+{/snippet}
+
+{#snippet ActiveToolToggle()}
+    <div 
+    class="
+    w-fit 
+    flex flex-col gap-2
+    absolute z-10 
+    bottom-12 left-12
+    ">
+        <PlumberComponent/>
     </div>
 {/snippet}
