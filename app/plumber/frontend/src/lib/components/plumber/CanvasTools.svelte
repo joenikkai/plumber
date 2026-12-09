@@ -30,7 +30,7 @@
                     isActive
                         ? "tab-active -mb-px z-10"
                         : "bg-neutral-800 hover:bg-neutral-700/50"
-                ].join(" ")}
+                ].join(" ") + "hover:bg-transparent"}
                 title={State}
                 onclick={() => tools.Toggle(State)}
             >
