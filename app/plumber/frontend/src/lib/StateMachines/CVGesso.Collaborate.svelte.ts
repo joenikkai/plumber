@@ -1,16 +1,28 @@
-import { MessageCircle } from "@lucide/svelte";
+import { AudioLines, MessageCircle, MessagesCircle, Presentation, UserRoundGroup } from "@lucide/svelte";
 import { StateNavigator } from "./index.svelte";
 import { CVGESSO_COLLABORATE } from "$lib/models/constants.data";
 
 
 type CanvasGessoState_t = "comment"
+    | "chat"
+    | "voice"
+    | "video"
+    | "present"
 ; 
 const CanvasGessoStates:CanvasGessoState_t[] = [
     "comment",
+    "chat",
+    "voice",
+    "video",
+    "present"
 ] as const;
 
 const ResourceMap = {
-    "comment":{Icon: MessageCircle, },
+    "comment": { Icon: MessageCircle, },
+    "chat": { Icon: MessagesCircle, },
+    "voice": { Icon: AudioLines, },
+    "video": { Icon: UserRoundGroup, },
+    "present": { Icon: Presentation, },
 };
 
 export class CVGessoCollaborate extends StateNavigator<CanvasGessoState_t> {
