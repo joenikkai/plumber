@@ -1,6 +1,6 @@
 import { MessageCircle } from "@lucide/svelte";
 import { StateNavigator } from "./index.svelte";
-import { CVGESSO_METADATA } from "$lib/models/constants.data";
+import { CVGESSO_COLLABORATE } from "$lib/models/constants.data";
 
 
 type CanvasGessoState_t = "comment"
@@ -13,7 +13,7 @@ const ResourceMap = {
     "comment":{Icon: MessageCircle, },
 };
 
-export class CVGessoMetadata extends StateNavigator<CanvasGessoState_t> {
+export class CVGessoCollaborate extends StateNavigator<CanvasGessoState_t> {
     constructor () {
         super({
             init:"comment",
@@ -21,7 +21,7 @@ export class CVGessoMetadata extends StateNavigator<CanvasGessoState_t> {
             possible_states:CanvasGessoStates,
             objects:[{key:"",value:null}],
             resource_map:ResourceMap,
-            serialize_key:CVGESSO_METADATA,
+            serialize_key:CVGESSO_COLLABORATE,
         });
     }
 }
