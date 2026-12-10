@@ -20,12 +20,12 @@ const CanvasGessoStates:CanvasGessoState_t[] = [
 ] as const;
 
 const ResourceMap = {
-    "rectangle": { Icon: RectangleHorizontal, Description: "draw a rectangle",},
-    "ellipse":   { Icon: Ellipse,             Description: "draw a ellipse",},
-    "line":      { Icon: Spline,              Description: "draw a line",},
-    "polygon":   { Icon: VectorPolygon,       Description: "draw a polygon",},
-    "star":      { Icon: Star,                Description: "draw a star",},
-    "vector":    { Icon: PenTool,             Description: "draw a vector",},
+    "rectangle": { Icon: RectangleHorizontal, Description: "Draw a rectangle",},
+    "ellipse":   { Icon: Ellipse,             Description: "Draw an ellipse",},
+    "line":      { Icon: Spline,              Description: "Draw a line",},
+    "polygon":   { Icon: VectorPolygon,       Description: "Draw a polygon",},
+    "star":      { Icon: Star,                Description: "Draw a star",},
+    "vector":    { Icon: PenTool,             Description: "Draw a vector",},
 };
 
 export class CVGessoShapes extends StateNavigator<CanvasGessoState_t> {
