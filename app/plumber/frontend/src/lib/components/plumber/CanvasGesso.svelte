@@ -1,15 +1,49 @@
 <script lang="ts">
-    import { CVGESSO } from '$lib/models/constants.data';
+    import { CVGESSO, CVGESSO_ACTIONS, CVGESSO_CONTAINER, CVGESSO_CURSOR, CVGESSO_DESIGN, CVGESSO_METADATA, CVGESSO_SHAPES, CVGESSO_TYPOGRAPHY } from '$lib/models/constants.data';
     import { CVGesso } from '$lib/StateMachines/CVGesso.svelte';
     import { onDestroy, onMount, setContext } from 'svelte';
     import Button from '../ui/button/button.svelte';
+    import { CVGessoCursor } from '$lib/StateMachines/CVGesso.Cursor.svelte';
+    import { CVGessoContainer } from '$lib/StateMachines/CVGesso.Container.svelte';
+    import { CVGessoShapes } from '$lib/StateMachines/CVGesso.Shapes.svelte';
+    import { CVGessoDesign } from '$lib/StateMachines/CVGesso.Design.svelte';
+    import { CVGessoMetadata } from '$lib/StateMachines/CVGesso.Metadata.svelte';
+    import { CVGessoActions } from '$lib/StateMachines/CVGesso.Actions.svelte';
 
     let gesso = new CVGesso();
-    onMount(() => { gesso.DeserializeState() });
-    $effect(() => { gesso.SerializeState() });
-    onDestroy(() => { gesso.SerializeState() });
+    let cursor = new CVGessoCursor();
+    let containers = new CVGessoContainer();
+    let shapes = new CVGessoShapes();
+    let design = new CVGessoDesign();
+    let typography = new CVGessoDesign();
+    let metadata = new CVGessoMetadata();
+    let actions = new CVGessoActions();
+
+
+    let state_machines = [
+        { name: "gesso", snapshot: CVGESSO,            cls: gesso, },
+        { name: "cursor", snapshot: CVGESSO_CURSOR,     cls: cursor, },
+        { name: "containers", snapshot: CVGESSO_CONTAINER,  cls: containers, },
+        { name: "shapes", snapshot: CVGESSO_SHAPES,     cls: shapes, },
+        { name: "design", snapshot: CVGESSO_DESIGN,     cls: design, },
+        { name: "typography", snapshot: CVGESSO_TYPOGRAPHY, cls: typography, },
+        { name: "metadata", snapshot: CVGESSO_METADATA,   cls: metadata, },
+        { name: "actions", snapshot: CVGESSO_ACTIONS,    cls: actions, },
+    ];
+    typeof
+    onMount(() => { state_machines.map(mach => mach.cls.DeserializeState()); });
+    $effect(() => { state_machines.map(mach => mach.cls.SerializeState()); });
+    onDestroy(() => { state_machines.map(mach => mach.cls.SerializeState()); });
     setContext(CVGESSO, gesso);
 
+    type cls_t = CVGesso
+        | CVGessoCursor
+        | CVGessoContainer
+        | CVGessoShapes
+        | CVGessoDesign
+        | CVGessoDesign
+        | CVGessoMetadata
+        | CVGessoActions;
     let PlumberComponent = $derived(gesso.GetComponent())
 </script>
 <section
@@ -20,7 +54,7 @@ relative
 overflow-hidden
 ">
     {@render FloatingKit()}
-    {@render ActiveToolToggle()}
+    {@render ActiveToolToggle(state_machines.filter((arg) => arg.name === gesso.State)[0].cls)}
 </section>
 
 {#snippet FloatingKit()}
@@ -55,7 +89,7 @@ overflow-hidden
     </div>
 {/snippet}
 
-{#snippet ActiveToolToggle()}
+{#snippet ActiveToolToggle(gesso_child)}
     <div 
     class="
     w-fit 
@@ -63,6 +97,20 @@ overflow-hidden
     absolute z-10 
     bottom-12 left-12
     ">
-        <PlumberComponent/>
+    {#each gesso_child.PossibleStates as State}
+        {@const Icon = gesso_child.GetIcon(State)}
+        <Button
+        class="
+        hover:bg-neutral-700
+        active:bg-neutral-800
+        {gesso_child.State === State && " bg-neutral-800"}
+        "
+        onclick={() => {
+            gesso_child.Toggle(State);
+            gesso.SetIcon(gesso.State, gesso_child.GetIcon());
+        }}
+        title={State}><Icon/></Button>
+    {/each}
+
     </div>
 {/snippet}
