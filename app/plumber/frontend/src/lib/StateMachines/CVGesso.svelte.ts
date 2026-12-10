@@ -1,6 +1,7 @@
 import { Frame, MessageCircle, MousePointer2, PenTool, SplinePointer, SquareTerminal, TextCursor } from "@lucide/svelte";
 import { StateNavigator } from "./index.svelte";
 import { CVGESSO } from "$lib/models/constants.data";
+import { Description } from "$lib/components/ui/dialog";
 
 // frames: 
 // section: multiple frames
@@ -26,13 +27,13 @@ const CanvasGessoStates:CanvasGessoState_t[] = [
 ] as const;
 
 const ResourceMap = {
-    "cursor":{Icon: MousePointer2, },
-    "containers":{Icon: Frame, },
-    "shapes":{Icon: SplinePointer, },
-    "design":{Icon: PenTool, },
-    "typography":{Icon: TextCursor, },
-    "collaborate":{Icon: MessageCircle, },
-    "actions":{Icon: SquareTerminal, },
+    "cursor":      { Icon: MousePointer2,  Description: "Cursor",},
+    "containers":  { Icon: Frame,          Description: "Containers",},
+    "shapes":      { Icon: SplinePointer,  Description: "Shapes",},
+    "design":      { Icon: PenTool,        Description: "Design",},
+    "typography":  { Icon: TextCursor,     Description: "Typography",},
+    "collaborate": { Icon: MessageCircle,  Description: "Collaborate",},
+    "actions":     { Icon: SquareTerminal, Description: "Actions",},
 };
 
 export class CVGesso extends StateNavigator<CanvasGessoState_t> {

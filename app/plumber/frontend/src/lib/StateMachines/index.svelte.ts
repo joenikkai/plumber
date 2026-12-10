@@ -8,6 +8,7 @@ import type { Component } from "svelte";
 
 interface Resource_t {
     Icon:Component<LucideProps,{},"">;
+    Description:string;
     PlumberComponent?:Component;
 };
 

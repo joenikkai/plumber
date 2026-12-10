@@ -21,10 +21,10 @@ const ArchCanvasStates:ArchCanvasState_t[] = [
 ] as const;
 
 const ResourceMap = {
-    "interface":{Icon:ListTree,PlumberComponent:CVToolsInterface,},
-    "variables":{Icon:Variable,PlumberComponent:CVToolsVariables,},
-    "library":{Icon:Library,PlumberComponent:CVToolsLibrary,},
-    "connectors":{Icon:Cable,PlumberComponent:CVToolsConnectors,},
+    "interface":  { Icon:ListTree, Description: "Interface",  PlumberComponent:CVToolsInterface,},
+    "variables":  { Icon:Variable, Description: "Variables",  PlumberComponent:CVToolsVariables,},
+    "library":    { Icon:Library,  Description: "Library",    PlumberComponent:CVToolsLibrary,},
+    "connectors": { Icon:Cable,    Description: "Connectors", PlumberComponent:CVToolsConnectors,},
 
 };
 

@@ -14,9 +14,9 @@ const CanvasGessoStates:CanvasGessoState_t[] = [
 ] as const;
 
 const ResourceMap = {
-    "frame":{Icon: Frame, },
-    "section": { Icon: Square, },
-    "slice": { Icon: Slice, },
+    "frame":   { Icon: Frame, Description: "Frame",},
+    "section": { Icon: Square, Description: "Section",},
+    "slice":   { Icon: Slice, Description: "Slice",},
 };
 
 export class CVGessoContainer extends StateNavigator<CanvasGessoState_t> {

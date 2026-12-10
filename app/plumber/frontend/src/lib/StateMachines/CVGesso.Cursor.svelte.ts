@@ -19,11 +19,11 @@ const CanvasGessoStates:CanvasGessoState_t[] = [
 ] as const;
 
 const ResourceMap = {
-    "select":{Icon: SquareMousePointer, PlumberComponent:PlumberTerminatingComponent,},
-    "panning": { Icon: Expand, PlumberComponent: PlumberTerminatingComponent,},
-    "move": { Icon: HandGrab, PlumberComponent: PlumberTerminatingComponent,},
-    "zoom": { Icon: Lens, PlumberComponent: PlumberTerminatingComponent,},
-    "draw": { Icon: PenTool, PlumberComponent: PlumberTerminatingComponent,},
+    "select":  { Icon: SquareMousePointer, Description: "Select", PlumberComponent: PlumberTerminatingComponent,},
+    "panning": { Icon: Expand,             Description: "Pan",    PlumberComponent: PlumberTerminatingComponent,},
+    "move":    { Icon: HandGrab,           Description: "Move",   PlumberComponent: PlumberTerminatingComponent,},
+    "zoom":    { Icon: Lens,               Description: "Zoom",   PlumberComponent: PlumberTerminatingComponent,},
+    "draw":    { Icon: PenTool,            Description: "Draw",   PlumberComponent: PlumberTerminatingComponent,},
 };
 
 export class CVGessoCursor extends StateNavigator<CanvasGessoState_t> {
