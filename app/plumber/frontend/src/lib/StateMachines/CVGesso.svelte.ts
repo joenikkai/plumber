@@ -1,4 +1,4 @@
-import { Frame, MessageCircle, MousePointer2, PenTool, SquareMousePointer, SquareTerminal, TextCursor } from "@lucide/svelte";
+import { Frame, MessageCircle, MousePointer2, PenTool, SplinePointer, SquareTerminal, TextCursor } from "@lucide/svelte";
 import { StateNavigator } from "./index.svelte";
 import { CVGESSO } from "$lib/models/constants.data";
 import GessoCursor from "$lib/components/plumber/GessoCursor.svelte";
@@ -9,6 +9,10 @@ import GessoTypography from "$lib/components/plumber/GessoTypography.svelte";
 import GessoMetadata from "$lib/components/plumber/GessoMetadata.svelte";
 import GessoActions from "$lib/components/plumber/GessoActions.svelte";
 
+// frames: 
+// section: multiple frames
+// slice: a region of a frame
+// where design actually happens
 
 type CanvasGessoState_t = "cursor"
     | "containers" // frames, sections, slices
@@ -31,7 +35,7 @@ const CanvasGessoStates:CanvasGessoState_t[] = [
 const ResourceMap = {
     "cursor":{Icon: MousePointer2, PlumberComponent:GessoCursor,},
     "containers":{Icon: Frame, PlumberComponent:GessoContainers,},
-    "shapes":{Icon: SquareMousePointer, PlumberComponent:GessoShapes,},
+    "shapes":{Icon: SplinePointer, PlumberComponent:GessoShapes,},
     "design":{Icon: PenTool, PlumberComponent:GessoDesign,},
     "typography":{Icon: TextCursor, PlumberComponent:GessoTypography,},
     "metadata":{Icon: MessageCircle, PlumberComponent:GessoMetadata,},
