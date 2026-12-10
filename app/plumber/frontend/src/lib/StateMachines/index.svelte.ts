@@ -1,4 +1,5 @@
-import { QuestionMark, type LucideProps } from "@lucide/svelte";
+import PlumberTerminatingComponent from "$lib/components/plumber/PlumberTerminatingComponent.svelte";
+import { CircleSmall, QuestionMark, type LucideProps } from "@lucide/svelte";
 import type { Component } from "svelte";
 
 
@@ -29,8 +30,8 @@ interface NavigatorOptions_t<State_t extends string>{
 export class StateNavigator<State_t extends string> {
     #state = $state<State_t>("" as State_t);
     #objects = $state<NavigatorObject_t[]>([]);
+    #resource_map:ResourceMap_t<State_t>|null = $state<ResourceMap_t<State_t>|null>(null);
     readonly #possible_states:State_t[];
-    readonly #resource_map:ResourceMap_t<State_t>;
     readonly #default_state:State_t;
     readonly #serialize_key:string;
 
@@ -45,13 +46,22 @@ export class StateNavigator<State_t extends string> {
     get PossibleStates() {return this.#possible_states;}
     get State() {return this.#state;}
     SetIcon(state:State_t,icon:Component<LucideProps,{},"">) {
-        this.#resource_map[state].Icon = icon;
+        if (this.#resource_map !== null) {
+            this.#resource_map[state].Icon = icon;
+        }
+        return CircleSmall;
     }
     GetIcon(state?:State_t) {
-        return this.#resource_map[state ?? this.#state].Icon ?? this.#resource_map[this.#default_state].Icon;
+        if (this.#resource_map !== null) {
+            return this.#resource_map[state ?? this.#state].Icon ?? this.#resource_map[this.#default_state].Icon;
+        }
+        return CircleSmall;
     }
     GetComponent (state?:State_t) {
-        return this.#resource_map[state ?? this.#state].PlumberComponent ?? this.#resource_map[this.#default_state].PlumberComponent
+        if (this.#resource_map !== null) {
+            return this.#resource_map[state ?? this.#state].PlumberComponent ?? this.#resource_map[this.#default_state].PlumberComponent
+        }
+        return PlumberTerminatingComponent
     }
 
     SerializeState () {
