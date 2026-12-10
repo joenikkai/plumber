@@ -18,11 +18,11 @@ const CanvasGessoStates:CanvasGessoState_t[] = [
 ] as const;
 
 const ResourceMap = {
-    "comment": { Icon: MessageCircle, },
-    "chat": { Icon: MessagesCircle, },
-    "voice": { Icon: AudioLines, },
-    "video": { Icon: UserRoundGroup, },
-    "present": { Icon: Presentation, },
+    "comment": { Icon: MessageCircle, Description: "Add a comment",},
+    "chat":    { Icon: MessagesCircle, Description: "Chat with a colleague",},
+    "voice":   { Icon: AudioLines, Description: "Start a group voice char",},
+    "video":   { Icon: UserRoundGroup, Description: "Start a meeting",},
+    "present": { Icon: Presentation, Description: "Show your presentation",},
 };
 
 export class CVGessoCollaborate extends StateNavigator<CanvasGessoState_t> {

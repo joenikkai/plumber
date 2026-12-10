@@ -18,9 +18,9 @@ const BenchArchStates:BenchArchState_t[] = [
 
 
 const ResourceMap = {
-    "canvas":  {Icon:Brush,PlumberComponent: BenchArchCanvas,},
-    "flows":   {Icon:DiagramFlowHorizontal,PlumberComponent:BenchArchDataflow,},
-    "signals": {Icon:WifiPen,PlumberComponent:BenchArchSignals,},
+    "canvas":  { Icon: Brush,                 Description: "Switch to Canvas",           PlumberComponent: BenchArchCanvas,},
+    "flows":   { Icon: DiagramFlowHorizontal, Description: "Switch to Data Flow Editor", PlumberComponent: BenchArchDataflow,},
+    "signals": { Icon: WifiPen,               Description: "Switch to Signal Editor",    PlumberComponent: BenchArchSignals,},
 };
 
 export class BenchArch extends StateNavigator<BenchArchState_t>{

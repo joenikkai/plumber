@@ -18,11 +18,11 @@ const CanvasGessoStates:CanvasGessoState_t[] = [
 ] as const;
 
 const ResourceMap = {
-    "save":{Icon: Save, },
-    "make_signal_emmiter": { Icon: Mic, },
-    "make_signal_sensor": { Icon: Ear, },
-    "make_interactive": { Icon: CircleBounce, },
-    "make_processor": { Icon: Cpu, },
+    "save":                { Icon: Save, Description: "Save Project", },
+    "make_signal_emmiter": { Icon: Mic, Description: "Make signal emmitter", },
+    "make_signal_sensor":  { Icon: Ear, Description: "Make signal sensor", },
+    "make_interactive":    { Icon: CircleBounce, Description: "Make interactive", },
+    "make_processor":      { Icon: Cpu, Description: "Make processor", },
 };
 
 export class CVGessoActions extends StateNavigator<CanvasGessoState_t> {

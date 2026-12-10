@@ -28,12 +28,12 @@ const WorkspaceStates:WorkspaceState_t[] = [
 ] as const;
 
 const ResourceMap = {
-    "home":     { Icon:Plus,      PlumberComponent:WorkspaceHome,},
-    "arch":     { Icon:Pen,       PlumberComponent:WorkspaceArch,},
-    "docs":     { Icon:FileText,  PlumberComponent:WorkspaceDocs,},
-    "vault":    { Icon:Vault,     PlumberComponent:WorkspaceVault,},
-    "version":  { Icon:GitGraph,  PlumberComponent:WorkspaceVersion,},
-    "settings": { Icon:Settings2, PlumberComponent:WorkspaceSettings,},
+    "home":     { Icon:Plus,      Description: "Home", PlumberComponent:WorkspaceHome,},
+    "arch":     { Icon:Pen,       Description: "Architecture", PlumberComponent:WorkspaceArch,},
+    "docs":     { Icon:FileText,  Description: "Documentation", PlumberComponent:WorkspaceDocs,},
+    "vault":    { Icon:Vault,     Description: "Vault", PlumberComponent:WorkspaceVault,},
+    "version":  { Icon:GitGraph,  Description: "Versioning", PlumberComponent:WorkspaceVersion,},
+    "settings": { Icon:Settings2, Description: "Settings", PlumberComponent:WorkspaceSettings,},
 };
 
 export class Workspace extends StateNavigator<WorkspaceState_t> {

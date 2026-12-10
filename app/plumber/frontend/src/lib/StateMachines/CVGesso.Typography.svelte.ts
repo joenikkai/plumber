@@ -34,19 +34,19 @@ const CanvasGessoStates:CanvasGessoState_t[] = [
 ] as const;
 
 const ResourceMap = {
-    "hierachy":{Icon: GraphHub,},
-    "contrast": { Icon: Contrast,},
-    "scale": { Icon: Scaling,},
-    "line_height": { Icon: PersonHeight,},
-    "letter_spacing": { Icon: RulerDimensionLine,},
-    "alignment": { Icon: AlignCenterVertical,},
-    "pairing": { Icon: PersonsHoldingHands,},
-    "color_and_emphasis": { Icon: ExclamationMark,},
-    "case": { Icon: CaseSensitive,},
-    "rhythm_and_spacing": { Icon: Metronome,},
-    "line_breaks_and_wrapping": { Icon: TextWrap,},
-    "detail": { Icon: ListCollapse,},
-    "restraint": { Icon: Lock,},
+    "hierachy":                 { Icon: GraphHub,            Description: "Hierachy",},
+    "contrast":                 { Icon: Contrast,            Description: "Contrast",},
+    "scale":                    { Icon: Scaling,             Description: "Scale",},
+    "line_height":              { Icon: PersonHeight,        Description: "Line Height",},
+    "letter_spacing":           { Icon: RulerDimensionLine,  Description: "Letter Spacing",},
+    "alignment":                { Icon: AlignCenterVertical, Description: "Alignment",},
+    "pairing":                  { Icon: PersonsHoldingHands, Description: "Pairing",},
+    "color_and_emphasis":       { Icon: ExclamationMark,     Description: "Color and Emphasis",},
+    "case":                     { Icon: CaseSensitive,       Description: "Case",},
+    "rhythm_and_spacing":       { Icon: Metronome,           Description: "Rhythm and Spacing",},
+    "line_breaks_and_wrapping": { Icon: TextWrap,            Description: "Line Breaks and Wrapping",},
+    "detail":                   { Icon: ListCollapse,        Description: "Detail",},
+    "restraint":                { Icon: Lock,                Description: "Restraint",},
 };
 
 export class CVGessoTypography extends StateNavigator<CanvasGessoState_t> {

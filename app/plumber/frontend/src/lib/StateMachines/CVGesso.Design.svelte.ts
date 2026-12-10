@@ -27,16 +27,16 @@ const CanvasGessoStates:CanvasGessoState_t[] = [
 ] as const;
 
 const ResourceMap = {
-    "motion_and_timing":{Icon: CircleBounce, },
-    "visual_polish": { Icon: WandSparkles, },
-    "layout_and_responsiveness": { Icon: LayoutFreeform, },
-    "interactive_states_and_theming": { Icon: MousePointerClick, },
-    "gestures_and_touch": { Icon: Pointer, },
-    "reveal": { Icon: SquareSparkles, },
-    "scrolling": { Icon: MoveVertical, },
-    "native_patterns_and_feel": { Icon: HandHeart, },
-    "advanced_visuals": { Icon: Rotate3d, },
-    "performance": { Icon: TrainHighSpeed, },
+    "motion_and_timing":              { Icon: CircleBounce,      Description: "Motion an Timing",},
+    "visual_polish":                  { Icon: WandSparkles,      Description: "Visual Polish",},
+    "layout_and_responsiveness":      { Icon: LayoutFreeform,    Description: "Layout and Responsiveness",},
+    "interactive_states_and_theming": { Icon: MousePointerClick, Description: "Interactivity and Theming",},
+    "gestures_and_touch":             { Icon: Pointer,           Description: "Gestures, Touch and Haptics",},
+    "reveal":                         { Icon: SquareSparkles,    Description: "Reveal",},
+    "scrolling":                      { Icon: MoveVertical,      Description: "Scrolling",},
+    "native_patterns_and_feel":       { Icon: HandHeart,         Description: "Native Patterns and Feel",},
+    "advanced_visuals":               { Icon: Rotate3d,          Description: "Advanced Visuals",},
+    "performance":                    { Icon: TrainHighSpeed,    Description: "Performance",},
 };
 
 export class CVGessoDesign extends StateNavigator<CanvasGessoState_t> {
