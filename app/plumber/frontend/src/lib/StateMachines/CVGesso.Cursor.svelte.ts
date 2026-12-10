@@ -1,6 +1,6 @@
 import { Expand, Frame, HandGrab, Lens, MessageCircle, MousePointer2, PenTool, SquareMousePointer, SquareTerminal, TextCursor } from "@lucide/svelte";
 import { StateNavigator } from "./index.svelte";
-import { CVGESSO } from "$lib/models/constants.data";
+import { CVGESSO, CVGESSO_CURSOR } from "$lib/models/constants.data";
 import PlumberTerminatingComponent from "$lib/components/plumber/PlumberTerminatingComponent.svelte";
 
 
@@ -34,7 +34,7 @@ export class CVGessoCursor extends StateNavigator<CanvasGessoState_t> {
             possible_states:CanvasGessoStates,
             objects:[{key:"",value:null}],
             resource_map:ResourceMap,
-            serialize_key:CVGESSO,
+            serialize_key:CVGESSO_CURSOR,
         });
     }
 }
