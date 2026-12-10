@@ -1,7 +1,6 @@
 import { Ellipse, PenTool, RectangleHorizontal, Spline, Star, VectorPolygon } from "@lucide/svelte";
 import { StateNavigator } from "./index.svelte";
 import {CVGESSO_SHAPES } from "$lib/models/constants.data";
-import PlumberTerminatingComponent from "$lib/components/plumber/PlumberTerminatingComponent.svelte";
 
 
 type CanvasGessoState_t = "rectangle"
@@ -21,12 +20,12 @@ const CanvasGessoStates:CanvasGessoState_t[] = [
 ] as const;
 
 const ResourceMap = {
-    "rectangle":{Icon: RectangleHorizontal, PlumberComponent:PlumberTerminatingComponent,},
-    "ellipse": { Icon: Ellipse, PlumberComponent: PlumberTerminatingComponent,},
-    "line": { Icon: Spline, PlumberComponent: PlumberTerminatingComponent,},
-    "polygon": { Icon: VectorPolygon, PlumberComponent: PlumberTerminatingComponent,},
-    "star": { Icon: Star, PlumberComponent: PlumberTerminatingComponent,},
-    "vector": { Icon: PenTool, PlumberComponent: PlumberTerminatingComponent,},
+    "rectangle":{Icon: RectangleHorizontal, },
+    "ellipse": { Icon: Ellipse, },
+    "line": { Icon: Spline, },
+    "polygon": { Icon: VectorPolygon, },
+    "star": { Icon: Star, },
+    "vector": { Icon: PenTool, },
 };
 
 export class CVGessoShapes extends StateNavigator<CanvasGessoState_t> {
