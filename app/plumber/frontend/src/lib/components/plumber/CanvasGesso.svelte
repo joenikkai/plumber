@@ -83,7 +83,7 @@ overflow-hidden
             ${gesso.State === State? " bg-neutral-900" : " bg-neutral-800"}
             hover:bg-neutral-700
             `}
-            title={State}
+            title={gesso.Describe(State)}
             onclick={() => gesso.Toggle(State)}
             ><Icon/></Button>
         {/each}
@@ -113,7 +113,7 @@ overflow-hidden
             gesso_child.Toggle(State);
             gesso.SetIcon(gesso.State, gesso_child.GetIcon());
         }}
-        title={State}><Icon/></Button>
+        title={gesso_child.Describe(State)}><Icon/></Button>
     {/each}
 
     </div>

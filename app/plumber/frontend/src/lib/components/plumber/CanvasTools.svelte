@@ -31,7 +31,7 @@
                         ? "tab-active -mb-px z-10"
                         : "bg-neutral-800 hover:bg-neutral-700/50"
                 ].join(" ") + "hover:bg-transparent"}
-                title={State}
+                title={tools.Describe(State)}
                 onclick={() => tools.Toggle(State)}
             >
                 <Icon/>
