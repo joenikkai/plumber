@@ -44,6 +44,9 @@ export class StateNavigator<State_t extends string> {
     }
     get PossibleStates() {return this.#possible_states;}
     get State() {return this.#state;}
+    SetIcon(state:State_t,icon:Component<LucideProps,{},"">) {
+        this.#resource_map[state].Icon = icon;
+    }
     GetIcon(state?:State_t) {
         return this.#resource_map[state ?? this.#state].Icon ?? this.#resource_map[this.#default_state].Icon;
     }
