@@ -9,13 +9,14 @@
     import { CVGessoDesign } from '$lib/StateMachines/CVGesso.Design.svelte';
     import { CVGessoMetadata } from '$lib/StateMachines/CVGesso.Metadata.svelte';
     import { CVGessoActions } from '$lib/StateMachines/CVGesso.Actions.svelte';
+    import { CVGessoTypography } from '$lib/StateMachines/CVGesso.Typography.svelte';
 
     let gesso = new CVGesso();
     let cursor = new CVGessoCursor();
     let containers = new CVGessoContainer();
     let shapes = new CVGessoShapes();
     let design = new CVGessoDesign();
-    let typography = new CVGessoDesign();
+    let typography = new CVGessoTypography();
     let metadata = new CVGessoMetadata();
     let actions = new CVGessoActions();
 
