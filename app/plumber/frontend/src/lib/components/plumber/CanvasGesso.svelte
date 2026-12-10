@@ -97,6 +97,9 @@ overflow-hidden
     flex flex-col gap-2
     absolute z-10 
     bottom-12 left-12
+    
+    rounded-md
+    bg-neutral-900
     ">
     {#each gesso_child.PossibleStates as State}
         {@const Icon = gesso_child.GetIcon(State)}
