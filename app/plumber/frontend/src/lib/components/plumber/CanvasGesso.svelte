@@ -10,6 +10,7 @@
     import { CVGessoCollaborate } from '$lib/StateMachines/CVGesso.Collaborate.svelte';
     import { CVGessoActions } from '$lib/StateMachines/CVGesso.Actions.svelte';
     import { CVGessoTypography } from '$lib/StateMachines/CVGesso.Typography.svelte';
+    import type { StateNavigator } from '$lib/StateMachines/index.svelte';
 
     let gesso = new CVGesso();
     let cursor = new CVGessoCursor();
@@ -19,10 +20,22 @@
     let typography = new CVGessoTypography();
     let collaborate = new CVGessoCollaborate();
     let actions = new CVGessoActions();
+    
+    /**
+     * cls means Class 
+     * cls_t means Class type as per posix
+     */
+    type cls_t = 
+          CVGessoCursor
+        | CVGessoContainer
+        | CVGessoShapes
+        | CVGessoDesign
+        | CVGessoCollaborate
+        | CVGessoTypography
+        | CVGessoActions
+    ;
 
-
-    let state_machines = [
-        { name: "gesso", snapshot: CVGESSO,            cls: gesso, },
+    let children_state_machines:{name:typeof gesso.State,snapshot:string,cls:cls_t}[] = [
         { name: "cursor", snapshot: CVGESSO_CURSOR,     cls: cursor, },
         { name: "containers", snapshot: CVGESSO_CONTAINER,  cls: containers, },
         { name: "shapes", snapshot: CVGESSO_SHAPES,     cls: shapes, },
@@ -31,21 +44,17 @@
         { name: "collaborate", snapshot: CVGESSO_COLLABORATE,   cls: collaborate, },
         { name: "actions", snapshot: CVGESSO_ACTIONS,    cls: actions, },
     ];
-    typeof
-    onMount(() => { state_machines.map(mach => mach.cls.DeserializeState()); });
-    $effect(() => { state_machines.map(mach => mach.cls.SerializeState()); });
+    
+    let state_machines = [
+        { name:"gesso", snapshot: CVGESSO, cls: gesso,},
+        ...children_state_machines
+    ];
+    onMount(() =>   { state_machines.map(mach => mach.cls.DeserializeState()); });
+    $effect(() =>   { state_machines.map(mach => mach.cls.SerializeState()); });
     onDestroy(() => { state_machines.map(mach => mach.cls.SerializeState()); });
     setContext(CVGESSO, gesso);
 
-    type cls_t = CVGesso
-        | CVGessoCursor
-        | CVGessoContainer
-        | CVGessoShapes
-        | CVGessoDesign
-        | CVGessoDesign
-        | CVGessoCollaborate
-        | CVGessoActions;
-    let PlumberComponent = $derived(gesso.GetComponent())
+    let active_state:cls_t = $derived(children_state_machines.filter((arg) => arg.name === gesso.State)[0].cls)
 </script>
 <section
 class="
@@ -55,8 +64,13 @@ relative
 overflow-hidden
 ">
     {@render FloatingKit()}
-    {@render ActiveToolToggle(state_machines.filter((arg) => arg.name === gesso.State)[0].cls)}
+    {@render ActiveToolToggle()}
+    {@render Gesso()}
 </section>
+
+{#snippet Gesso()}
+    //
+{/snippet}
 
 {#snippet FloatingKit()}
     <div 
@@ -90,7 +104,9 @@ overflow-hidden
     </div>
 {/snippet}
 
-{#snippet ActiveToolToggle(gesso_child)}
+
+<!-- I DON'T KNOW HOW TO FIX THIS ERROR -->
+{#snippet ActiveToolToggle()}
     <div 
     class="
     w-fit 
@@ -101,19 +117,19 @@ overflow-hidden
     rounded-md
     bg-neutral-900
     ">
-    {#each gesso_child.PossibleStates as State}
-        {@const Icon = gesso_child.GetIcon(State)}
+    {#each active_state.PossibleStates as State}
+        {@const Icon = active_state.GetIcon(State)}
         <Button
         class="
         hover:bg-neutral-700
         active:bg-neutral-800
-        {gesso_child.State === State && " bg-neutral-800"}
+        {active_state.State === State && " bg-neutral-800"}
         "
         onclick={() => {
-            gesso_child.Toggle(State);
-            gesso.SetIcon(gesso.State, gesso_child.GetIcon());
+            active_state.Toggle(State);
+            gesso.SetIcon(gesso.State, active_state.GetIcon());
         }}
-        title={gesso_child.Describe(State)}><Icon/></Button>
+        title={active_state.Describe(State)}><Icon/></Button>
     {/each}
 
     </div>
