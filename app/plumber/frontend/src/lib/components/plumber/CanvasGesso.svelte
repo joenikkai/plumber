@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { CVGESSO, CVGESSO_ACTIONS, CVGESSO_CONTAINER, CVGESSO_CURSOR, CVGESSO_DESIGN, CVGESSO_METADATA, CVGESSO_SHAPES, CVGESSO_TYPOGRAPHY } from '$lib/models/constants.data';
+    import { CVGESSO, CVGESSO_ACTIONS, CVGESSO_COLLABORATE, CVGESSO_CONTAINER, CVGESSO_CURSOR, CVGESSO_DESIGN, CVGESSO_SHAPES, CVGESSO_TYPOGRAPHY } from '$lib/models/constants.data';
     import { CVGesso } from '$lib/StateMachines/CVGesso.svelte';
     import { onDestroy, onMount, setContext } from 'svelte';
     import Button from '../ui/button/button.svelte';
@@ -7,7 +7,7 @@
     import { CVGessoContainer } from '$lib/StateMachines/CVGesso.Container.svelte';
     import { CVGessoShapes } from '$lib/StateMachines/CVGesso.Shapes.svelte';
     import { CVGessoDesign } from '$lib/StateMachines/CVGesso.Design.svelte';
-    import { CVGessoMetadata } from '$lib/StateMachines/CVGesso.Metadata.svelte';
+    import { CVGessoCollaborate } from '$lib/StateMachines/CVGesso.Collaborate.svelte';
     import { CVGessoActions } from '$lib/StateMachines/CVGesso.Actions.svelte';
     import { CVGessoTypography } from '$lib/StateMachines/CVGesso.Typography.svelte';
 
@@ -17,7 +17,7 @@
     let shapes = new CVGessoShapes();
     let design = new CVGessoDesign();
     let typography = new CVGessoTypography();
-    let metadata = new CVGessoMetadata();
+    let collaborate = new CVGessoCollaborate();
     let actions = new CVGessoActions();
 
 
@@ -28,7 +28,7 @@
         { name: "shapes", snapshot: CVGESSO_SHAPES,     cls: shapes, },
         { name: "design", snapshot: CVGESSO_DESIGN,     cls: design, },
         { name: "typography", snapshot: CVGESSO_TYPOGRAPHY, cls: typography, },
-        { name: "metadata", snapshot: CVGESSO_METADATA,   cls: metadata, },
+        { name: "collaborate", snapshot: CVGESSO_COLLABORATE,   cls: collaborate, },
         { name: "actions", snapshot: CVGESSO_ACTIONS,    cls: actions, },
     ];
     typeof
@@ -43,7 +43,7 @@
         | CVGessoShapes
         | CVGessoDesign
         | CVGessoDesign
-        | CVGessoMetadata
+        | CVGessoCollaborate
         | CVGessoActions;
     let PlumberComponent = $derived(gesso.GetComponent())
 </script>

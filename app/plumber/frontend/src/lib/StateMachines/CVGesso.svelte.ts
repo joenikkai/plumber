@@ -12,7 +12,7 @@ type CanvasGessoState_t = "cursor"
     | "shapes" // rectangles, and other shapes
     | "design" // shape builder, svg editor
     | "typography" // text, text on path
-    | "metadata" // Comments, extra data,
+    | "collaborate" // Comments, extra data,
     | "actions"
 ;
 const CanvasGessoStates:CanvasGessoState_t[] = [
@@ -21,7 +21,7 @@ const CanvasGessoStates:CanvasGessoState_t[] = [
     "shapes",
     "design",
     "typography",
-    "metadata",
+    "collaborate",
     "actions",
 ] as const;
 
@@ -31,7 +31,7 @@ const ResourceMap = {
     "shapes":{Icon: SplinePointer, },
     "design":{Icon: PenTool, },
     "typography":{Icon: TextCursor, },
-    "metadata":{Icon: MessageCircle, },
+    "collaborate":{Icon: MessageCircle, },
     "actions":{Icon: SquareTerminal, },
 };
 
