@@ -49,7 +49,7 @@ const ResourceMap = {
     "restraint": { Icon: Lock,},
 };
 
-export class CVGessoCursor extends StateNavigator<CanvasGessoState_t> {
+export class CVGessoTypography extends StateNavigator<CanvasGessoState_t> {
     constructor () {
         super({
             init:"hierachy",
