@@ -1,7 +1,6 @@
 import { CircleBounce, Cpu, Ear, Mic, Save } from "@lucide/svelte";
 import { StateNavigator } from "./index.svelte";
 import { CVGESSO_ACTIONS} from "$lib/models/constants.data";
-import PlumberTerminatingComponent from "$lib/components/plumber/PlumberTerminatingComponent.svelte";
 
 
 type CanvasGessoState_t = "save"
@@ -19,11 +18,11 @@ const CanvasGessoStates:CanvasGessoState_t[] = [
 ] as const;
 
 const ResourceMap = {
-    "save":{Icon: Save, PlumberComponent:PlumberTerminatingComponent,},
-    "make_signal_emmiter": { Icon: Mic, PlumberComponent: PlumberTerminatingComponent,},
-    "make_signal_sensor": { Icon: Ear, PlumberComponent: PlumberTerminatingComponent,},
-    "make_interactive": { Icon: CircleBounce, PlumberComponent: PlumberTerminatingComponent,},
-    "make_processor": { Icon: Cpu, PlumberComponent: PlumberTerminatingComponent,},
+    "save":{Icon: Save, },
+    "make_signal_emmiter": { Icon: Mic, },
+    "make_signal_sensor": { Icon: Ear, },
+    "make_interactive": { Icon: CircleBounce, },
+    "make_processor": { Icon: Cpu, },
 };
 
 export class CVGessoActions extends StateNavigator<CanvasGessoState_t> {

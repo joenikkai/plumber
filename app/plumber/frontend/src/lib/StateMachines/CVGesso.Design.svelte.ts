@@ -1,7 +1,6 @@
 import { CircleBounce, HandHeart, LayoutFreeform, MousePointerClick, MoveVertical, Pointer, Rotate3d, SquareSparkles, TrainHighSpeed, WandSparkles } from "@lucide/svelte";
 import { StateNavigator } from "./index.svelte";
-import { CVGESSO, CVGESSO_CURSOR } from "$lib/models/constants.data";
-import PlumberTerminatingComponent from "$lib/components/plumber/PlumberTerminatingComponent.svelte";
+import { CVGESSO_DESIGN } from "$lib/models/constants.data";
 
 
 type CanvasGessoState_t = "motion_and_timing"
@@ -28,16 +27,16 @@ const CanvasGessoStates:CanvasGessoState_t[] = [
 ] as const;
 
 const ResourceMap = {
-    "motion_and_timing":{Icon: CircleBounce, PlumberComponent:PlumberTerminatingComponent,},
-    "visual_polish": { Icon: WandSparkles, PlumberComponent: PlumberTerminatingComponent,},
-    "layout_and_responsiveness": { Icon: LayoutFreeform, PlumberComponent: PlumberTerminatingComponent,},
-    "interactive_states_and_theming": { Icon: MousePointerClick, PlumberComponent: PlumberTerminatingComponent,},
-    "gestures_and_touch": { Icon: Pointer, PlumberComponent: PlumberTerminatingComponent,},
-    "reveal": { Icon: SquareSparkles, PlumberComponent: PlumberTerminatingComponent,},
-    "scrolling": { Icon: MoveVertical, PlumberComponent: PlumberTerminatingComponent,},
-    "native_patterns_and_feel": { Icon: HandHeart, PlumberComponent: PlumberTerminatingComponent,},
-    "advanced_visuals": { Icon: Rotate3d, PlumberComponent: PlumberTerminatingComponent,},
-    "performance": { Icon: TrainHighSpeed, PlumberComponent: PlumberTerminatingComponent,},
+    "motion_and_timing":{Icon: CircleBounce, },
+    "visual_polish": { Icon: WandSparkles, },
+    "layout_and_responsiveness": { Icon: LayoutFreeform, },
+    "interactive_states_and_theming": { Icon: MousePointerClick, },
+    "gestures_and_touch": { Icon: Pointer, },
+    "reveal": { Icon: SquareSparkles, },
+    "scrolling": { Icon: MoveVertical, },
+    "native_patterns_and_feel": { Icon: HandHeart, },
+    "advanced_visuals": { Icon: Rotate3d, },
+    "performance": { Icon: TrainHighSpeed, },
 };
 
 export class CVGessoDesign extends StateNavigator<CanvasGessoState_t> {
@@ -48,7 +47,7 @@ export class CVGessoDesign extends StateNavigator<CanvasGessoState_t> {
             possible_states:CanvasGessoStates,
             objects:[{key:"",value:null}],
             resource_map:ResourceMap,
-            serialize_key:CVGESSO_CURSOR,
+            serialize_key:CVGESSO_DESIGN,
         });
     }
 }

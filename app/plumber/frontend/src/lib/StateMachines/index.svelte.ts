@@ -8,7 +8,7 @@ import type { Component } from "svelte";
 
 interface Resource_t {
     Icon:Component<LucideProps,{},"">;
-    PlumberComponent:Component;
+    PlumberComponent?:Component;
 };
 
 type ResourceMap_t<State_t extends string> = Record<State_t,Resource_t>;
@@ -58,10 +58,14 @@ export class StateNavigator<State_t extends string> {
         return CircleSmall;
     }
     GetComponent (state?:State_t) {
+        let component:Component = PlumberTerminatingComponent;
         if (this.#resource_map !== null) {
-            return this.#resource_map[state ?? this.#state].PlumberComponent ?? this.#resource_map[this.#default_state].PlumberComponent
+            let query_val = this.#resource_map[state ?? this.#state].PlumberComponent ?? this.#resource_map[this.#default_state].PlumberComponent
+            if (query_val !== undefined) {
+                component = query_val;
+            }
         }
-        return PlumberTerminatingComponent
+        return component;
     }
 
     SerializeState () {

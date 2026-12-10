@@ -1,7 +1,6 @@
 import { Frame, Slice, Square } from "@lucide/svelte";
 import { StateNavigator } from "./index.svelte";
-import { CVGESSO, CVGESSO_CONTAINER } from "$lib/models/constants.data";
-import PlumberTerminatingComponent from "$lib/components/plumber/PlumberTerminatingComponent.svelte";
+import { CVGESSO_CONTAINER } from "$lib/models/constants.data";
 
 
 type CanvasGessoState_t = "frame"
@@ -15,9 +14,9 @@ const CanvasGessoStates:CanvasGessoState_t[] = [
 ] as const;
 
 const ResourceMap = {
-    "frame":{Icon: Frame, PlumberComponent:PlumberTerminatingComponent,},
-    "section": { Icon: Square, PlumberComponent: PlumberTerminatingComponent,},
-    "slice": { Icon: Slice, PlumberComponent: PlumberTerminatingComponent,},
+    "frame":{Icon: Frame, },
+    "section": { Icon: Square, },
+    "slice": { Icon: Slice, },
 };
 
 export class CVGessoContainer extends StateNavigator<CanvasGessoState_t> {

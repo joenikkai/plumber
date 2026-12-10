@@ -1,6 +1,6 @@
-import { Expand, Frame, HandGrab, Lens, MessageCircle, MousePointer2, PenTool, SquareMousePointer, SquareTerminal, TextCursor } from "@lucide/svelte";
+import { Expand, Frame, HandGrab, Lens, PenTool, SquareMousePointer, } from "@lucide/svelte";
 import { StateNavigator } from "./index.svelte";
-import { CVGESSO, CVGESSO_CURSOR } from "$lib/models/constants.data";
+import { CVGESSO_CURSOR } from "$lib/models/constants.data";
 import PlumberTerminatingComponent from "$lib/components/plumber/PlumberTerminatingComponent.svelte";
 
 
