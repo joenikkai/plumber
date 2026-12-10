@@ -24,7 +24,7 @@ relative
 </section>
 
 {#snippet BenchArchToggle()}
-    <InputGroup class="w-fit h-fit bg-transparent absolute z-10 bottom-0 right-0 border-0 gap-2">
+    <InputGroup class="w-fit h-fit bg-transparent absolute z-10 bottom-4 right-4 border-0 gap-2">
         {#each bench.PossibleStates as State}
             {@const Icon = bench.GetIcon(State)}
             <Input class="hidden" type="radio" id={State} onclick={() => bench.Toggle(State)} />
