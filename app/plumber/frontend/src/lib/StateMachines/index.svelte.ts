@@ -1,5 +1,5 @@
 import PlumberTerminatingComponent from "$lib/components/plumber/PlumberTerminatingComponent.svelte";
-import { CircleSmall, QuestionMark, type LucideProps } from "@lucide/svelte";
+import { CircleSmall, type LucideProps } from "@lucide/svelte";
 import type { Component } from "svelte";
 
 
@@ -67,6 +67,10 @@ export class StateNavigator<State_t extends string> {
             }
         }
         return component;
+    }
+    Describe(state:State_t) {
+        if (this.#resource_map !== null) { return this.#resource_map[state].Description; }
+        return 'undescribed';
     }
 
     SerializeState () {
