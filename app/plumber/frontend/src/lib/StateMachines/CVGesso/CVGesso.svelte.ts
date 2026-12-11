@@ -1,4 +1,4 @@
-import { Frame, MessageCircle, MousePointer2, PenTool, SplinePointer, SquareTerminal, TextCursor } from "@lucide/svelte";
+import { CircleBounce, Frame, MessageCircle, MousePointer2, PenTool, SplinePointer, SquareTerminal, TextCursor } from "@lucide/svelte";
 import { StateNavigator } from "../index.svelte";
 import { CVGESSO } from "$lib/models/constants.data";
 import { Description } from "$lib/components/ui/dialog";
@@ -30,7 +30,7 @@ const ResourceMap = {
     "cursor":      { Icon: MousePointer2,  Description: "Cursor",},
     "containers":  { Icon: Frame,          Description: "Containers",},
     "shapes":      { Icon: SplinePointer,  Description: "Shapes",},
-    "design":      { Icon: PenTool,        Description: "Design",},
+    "design":      { Icon: CircleBounce,        Description: "Design",},
     "typography":  { Icon: TextCursor,     Description: "Typography",},
     "collaborate": { Icon: MessageCircle,  Description: "Collaborate",},
     "actions":     { Icon: SquareTerminal, Description: "Actions",},
