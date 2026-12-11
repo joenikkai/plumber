@@ -90,7 +90,7 @@
     onDestroy(() => { state_machines.map(mach => mach.cls.SerializeState()); });
     setContext(CVGESSO, gesso);
 
-    let active_state:cls_t = $derived(children_state_machines.filter((arg) => arg.name === gesso.State)[0].cls)
+    let active_state:cls_t|undefined = $derived(children_state_machines.find((arg) => arg.name === gesso.State)?.cls)
 </script>
 <section
 class="
@@ -101,7 +101,7 @@ overflow-hidden
 ">
     {@render FloatingKit()}
     {@render ActiveToolToggle()}
-    <div class="w-full h-full overflow-hidden" id="gesso" bind:this={container}></div>
+    <div class="w-full h-full overflow-hidden top-0 left-0" id="gesso" bind:this={container}></div>
 </section>
 
 {#snippet FloatingKit()}
@@ -139,30 +139,31 @@ overflow-hidden
 
 <!-- I DON'T KNOW HOW TO FIX THIS ERROR -->
 {#snippet ActiveToolToggle()}
-    <div 
-    class="
-    w-fit 
-    flex flex-col gap-2
-    absolute z-10 
-    bottom-12 left-12
-    
-    rounded-md
-    bg-neutral-900/70
-    ">
-    {#each active_state.PossibleStates as State}
-        {@const Icon = active_state.GetIcon(State)}
-        <Button
+    {#if active_state}
+        <div 
         class="
-        hover:bg-neutral-700
-        active:bg-neutral-800
-        {active_state.State === State && " bg-neutral-800"}
-        "
-        onclick={() => {
-            active_state.Toggle(State);
-            gesso.SetIcon(gesso.State, active_state.GetIcon());
-        }}
-        title={active_state.Describe(State)}><Icon/></Button>
-    {/each}
-
-    </div>
+        w-fit 
+        flex flex-col gap-2
+        absolute z-10 
+        bottom-12 left-12
+        
+        rounded-md
+        bg-neutral-900/70
+        ">
+        {#each active_state.PossibleStates as State}
+            {@const Icon = active_state.GetIcon(State)}
+            <Button
+            class="
+            hover:bg-neutral-700
+            active:bg-neutral-800
+            {active_state.State === State && " bg-neutral-800"}
+            "
+            onclick={() => {
+                active_state.Toggle(State);
+                gesso.SetIcon(gesso.State, active_state.GetIcon());
+            }}
+            title={active_state.Describe(State)}><Icon/></Button>
+        {/each}
+        </div>
+    {/if}
 {/snippet}
