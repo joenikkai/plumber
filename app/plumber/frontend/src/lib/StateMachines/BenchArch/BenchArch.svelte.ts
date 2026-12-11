@@ -1,6 +1,6 @@
 import { BENCH_ARCH } from "$lib/models/constants.data";
 import { Brush, DiagramFlowHorizontal, WifiPen } from "@lucide/svelte";
-import { StateNavigator } from "./index.svelte";
+import { StateNavigator } from "../index.svelte";
 import BenchArchCanvas from "$lib/components/plumber/BenchArchCanvas.svelte";
 import BenchArchDataflow from "$lib/components/plumber/BenchArchDataflow.svelte";
 import BenchArchSignals from "$lib/components/plumber/BenchArchSignals.svelte";

@@ -1,5 +1,5 @@
 import { CircleBounce, Cpu, Ear, Mic, Save } from "@lucide/svelte";
-import { StateNavigator } from "./index.svelte";
+import { StateNavigator } from "../index.svelte";
 import { CVGESSO_ACTIONS} from "$lib/models/constants.data";
 
 
