@@ -36,6 +36,7 @@
         "@wailsio/runtime": "3.0.0",
         "@xyflow/svelte": "^2.0.1",
         "leafer-ui": "^2.3.4",
+        "leafer-x-dotwuxian": "^0.0.3",
         "svelte-codemirror-editor": "^2.0.0"
     },
     "devDependencies": {
