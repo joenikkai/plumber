@@ -10,6 +10,12 @@
     import { CVGessoTypography } from '$lib/StateMachines/CVGesso/CVGesso.Typography.svelte';
     import { CVGessoActions } from '$lib/StateMachines/CVGesso/CVGesso.Actions.svelte';
     import { CVGesso } from '$lib/StateMachines/CVGesso/CVGesso.svelte';
+    import {Leafer,Rect} from "leafer-ui"
+
+
+
+   let container:HTMLDivElement;
+   let leaferInstance:Leafer|undefined;
 
     let gesso = new CVGesso();
     let cursor = new CVGessoCursor();
@@ -49,7 +55,38 @@
         ...children_state_machines
     ];
     onMount(() =>   { state_machines.map(mach => mach.cls.DeserializeState()); });
-    $effect(() =>   { state_machines.map(mach => mach.cls.SerializeState()); });
+
+    $effect(() => {
+        /**
+         * save state
+         */
+        state_machines.map(mach => mach.cls.SerializeState());
+        
+        if (container && !leaferInstance) {
+            leaferInstance = new Leafer({
+                view:window,
+                width:container.clientWidth,
+                height:container.clientHeight,
+            })
+            const rect = new Rect({
+                x: 100,
+                y: 100,
+                width: 200,
+                height: 200,
+                fill: '#32cd79',
+                draggable: true,
+            });
+            leaferInstance.add(rect);
+        }
+
+        return () => {
+            if (leaferInstance) {
+                leaferInstance.destroy();
+                leaferInstance = undefined;
+            }
+        }
+    });
+    
     onDestroy(() => { state_machines.map(mach => mach.cls.SerializeState()); });
     setContext(CVGESSO, gesso);
 
@@ -64,24 +101,20 @@ overflow-hidden
 ">
     {@render FloatingKit()}
     {@render ActiveToolToggle()}
-    {@render Gesso()}
+    <div class="w-full h-full overflow-hidden" id="gesso" bind:this={container}></div>
 </section>
-
-{#snippet Gesso()}
-    //
-{/snippet}
 
 {#snippet FloatingKit()}
     <div 
     class="
     w-fit h-fit 
     
-    bg-neutral-800
+    bg-neutral-800/70
 
     rounded-full flex gap-3
     p-2
 
-    absolute
+    absolute z-10
     top-1/12
     left-1/2
     -translate-1/2
@@ -114,7 +147,7 @@ overflow-hidden
     bottom-12 left-12
     
     rounded-md
-    bg-neutral-900
+    bg-neutral-900/70
     ">
     {#each active_state.PossibleStates as State}
         {@const Icon = active_state.GetIcon(State)}
