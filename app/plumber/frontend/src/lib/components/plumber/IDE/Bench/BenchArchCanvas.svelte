@@ -1,8 +1,8 @@
 <script lang="ts">
     import { InteractiveWidth } from '$lib/models/interactive.svelte';
-    import CanvasGesso from './CanvasGesso.svelte';
-    import CanvasInspector from './CanvasInspector.svelte';
-    import CanvasTools from './CanvasTools.svelte';
+    import CanvasGesso from '../Canvas/CanvasGesso.svelte';
+    import CanvasInspector from '../Canvas/CanvasInspector.svelte';
+    import CanvasTools from '../Canvas/CanvasTools.svelte';
 
 
 

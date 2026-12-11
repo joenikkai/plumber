@@ -1,6 +1,6 @@
 <script lang="ts">
     import { BENCH_ARCH } from '$lib/models/constants.data';
-    import { BenchArch } from '$lib/StateMachines/BenchArch.svelte';
+    import { BenchArch } from '$lib/StateMachines/BenchArch/BenchArch.svelte';
     import { getContext, onDestroy, onMount, setContext } from 'svelte';
     import InputGroup from '$lib/components/ui/input-group/input-group.svelte';
     import Label from '$lib/components/ui/label/label.svelte';

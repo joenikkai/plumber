@@ -1,5 +1,5 @@
 import { AlignCenterVertical, CaseSensitive, Contrast, ExclamationMark, GraphHub, ListCollapse, Lock, Metronome, PersonHeight, PersonsHoldingHands, RulerDimensionLine, Scaling, TextWrap } from "@lucide/svelte";
-import { StateNavigator } from "./index.svelte";
+import { StateNavigator } from "../index.svelte";
 import {CVGESSO_TYPOGRAPHY } from "$lib/models/constants.data";
 
 

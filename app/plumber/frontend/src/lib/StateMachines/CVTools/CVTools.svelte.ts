@@ -1,10 +1,10 @@
 import { Cable, Library, ListTree, Variable } from "@lucide/svelte";
 import { StateNavigator } from "../index.svelte";
-import CVToolsInterface from "$lib/components/plumber/CVToolsInterface.svelte";
-import CVToolsVariables from "$lib/components/plumber/CVToolsVariables.svelte";
-import CVToolsLibrary from "$lib/components/plumber/CVToolsLibrary.svelte";
-import CVToolsConnectors from "$lib/components/plumber/CVToolsConnectors.svelte";
 import { CVTOOLS } from "$lib/models/constants.data";
+import CVToolsInterface from "$lib/components/plumber/IDE/CVTools/CVToolsInterface.svelte";
+import CVToolsVariables from "$lib/components/plumber/IDE/CVTools/CVToolsVariables.svelte";
+import CVToolsLibrary from "$lib/components/plumber/IDE/CVTools/CVToolsLibrary.svelte";
+import CVToolsConnectors from "$lib/components/plumber/IDE/CVTools/CVToolsConnectors.svelte";
 
 
 type ArchCanvasState_t = "interface"
