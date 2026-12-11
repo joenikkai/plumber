@@ -4,7 +4,7 @@
     import Button from "$lib/components/ui/button/button.svelte";
     import type { Workspace } from "$lib/StateMachines/Workspace.svelte";
     import { getContext } from "svelte";
-    import { GetRecentProjects } from "../../../../bindings/github.com/joenikkai/plumber/app/plumber/projectorganizer/projectorganizer";
+    import { GetRecentProjects } from "$bindings/github.com/joenikkai/plumber/app/plumber/projectorganizer/projectorganizer";
 
     let workspace:Workspace = getContext(WORKSPACE);
 
