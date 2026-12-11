@@ -2,7 +2,7 @@
     import { WORKSPACE } from "$lib/models/constants.data";
     import type { Workspace } from "$lib/StateMachines/Workspace.svelte";
     import { getContext } from "svelte";
-    import Button from "../ui/button/button.svelte";
+    import Button from "$lib/components/ui/button/button.svelte";
 
     let workspace: Workspace = getContext(WORKSPACE);
 </script>

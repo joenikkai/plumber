@@ -2,7 +2,7 @@
     import { CVTOOLS } from "$lib/models/constants.data";
     import { CVTools } from "$lib/StateMachines/CVTools.svelte";
     import { onDestroy, onMount, setContext } from "svelte";
-    import Button from "../ui/button/button.svelte";
+    import Button from "$lib/components/ui/button/button.svelte";
 
     let tools = new CVTools();
     onMount(() => { tools.DeserializeState(); });
