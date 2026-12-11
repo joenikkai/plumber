@@ -2,9 +2,9 @@
     import { BENCH_ARCH } from '$lib/models/constants.data';
     import { BenchArch } from '$lib/StateMachines/BenchArch.svelte';
     import { getContext, onDestroy, onMount, setContext } from 'svelte';
-    import InputGroup from '../ui/input-group/input-group.svelte';
-    import Label from '../ui/label/label.svelte';
-    import Input from '../ui/input/input.svelte';
+    import InputGroup from '$lib/components/ui/input-group/input-group.svelte';
+    import Label from '$lib/components/ui/label/label.svelte';
+    import Input from '$lib/components/ui/input/input.svelte';
 
     let bench:BenchArch = new BenchArch();
     onMount(() => {bench.DeserializeState()});

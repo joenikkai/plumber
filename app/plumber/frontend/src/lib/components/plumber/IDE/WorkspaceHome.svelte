@@ -1,7 +1,7 @@
 <script lang="ts">
     import { MAX_NO_PROJECTS, PROJECT_NAME, WORKSPACE } from "$lib/models/constants.data";
     import { DraftingCompass, Folder, GitFork, Plus } from "@lucide/svelte";
-    import Button from "../ui/button/button.svelte";
+    import Button from "$lib/components/ui/button/button.svelte";
     import type { Workspace } from "$lib/StateMachines/Workspace.svelte";
     import { getContext } from "svelte";
     import { GetRecentProjects } from "../../../../bindings/github.com/joenikkai/plumber/app/plumber/projectorganizer/projectorganizer";

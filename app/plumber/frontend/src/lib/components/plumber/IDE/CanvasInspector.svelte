@@ -2,7 +2,7 @@
     import { CVINSPECTOR } from '$lib/models/constants.data';
     import { CVInspector } from '$lib/StateMachines/CVInspector.svelte';
     import { onDestroy, onMount, setContext } from 'svelte';
-    import Button from '../ui/button/button.svelte';
+    import Button from '$lib/components/ui/button/button.svelte';
 
 
     let inspector = new CVInspector();

@@ -1,7 +1,8 @@
 <script lang="ts">
     import ChevronUp from "@lucide/svelte/icons/chevron-up";
     import {ChevronDown, ChevronsDownUpOffset, DraftingCompass,X} from "@lucide/svelte"
-    import Button from "../ui/button/button.svelte";
+    import Button from "$lib/components/ui/button/button.svelte";
+    // import ""
     import { Window } from "@wailsio/runtime";
     import { PROJECT_NAME } from "$lib/models/constants.data";
     class MaximisedState {

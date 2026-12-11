@@ -2,7 +2,7 @@
     import { CVGESSO, CVGESSO_ACTIONS, CVGESSO_COLLABORATE, CVGESSO_CONTAINER, CVGESSO_CURSOR, CVGESSO_DESIGN, CVGESSO_SHAPES, CVGESSO_TYPOGRAPHY } from '$lib/models/constants.data';
     import { CVGesso } from '$lib/StateMachines/CVGesso.svelte';
     import { onDestroy, onMount, setContext } from 'svelte';
-    import Button from '../ui/button/button.svelte';
+    import Button from '$lib/components/ui/button/button.svelte';
     import { CVGessoCursor } from '$lib/StateMachines/CVGesso.Cursor.svelte';
     import { CVGessoContainer } from '$lib/StateMachines/CVGesso.Container.svelte';
     import { CVGessoShapes } from '$lib/StateMachines/CVGesso.Shapes.svelte';
