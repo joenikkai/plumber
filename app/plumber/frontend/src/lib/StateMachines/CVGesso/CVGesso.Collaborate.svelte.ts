@@ -1,5 +1,5 @@
 import { AudioLines, MessageCircle, MessagesCircle, Presentation, UserRoundGroup } from "@lucide/svelte";
-import { StateNavigator } from "./index.svelte";
+import { StateNavigator } from "../index.svelte";
 import { CVGESSO_COLLABORATE } from "$lib/models/constants.data";
 
 

@@ -8,7 +8,7 @@
     import { CVGessoShapes } from '$lib/StateMachines/CVGesso.Shapes.svelte';
     import { CVGessoDesign } from '$lib/StateMachines/CVGesso.Design.svelte';
     import { CVGessoCollaborate } from '$lib/StateMachines/CVGesso.Collaborate.svelte';
-    import { CVGessoActions } from '$lib/StateMachines/CVGesso.Actions.svelte';
+    import { CVGessoActions } from '$lib/StateMachines/CVGesso/CVGesso.Actions.svelte';
     import { CVGessoTypography } from '$lib/StateMachines/CVGesso.Typography.svelte';
     import type { StateNavigator } from '$lib/StateMachines/index.svelte';
 

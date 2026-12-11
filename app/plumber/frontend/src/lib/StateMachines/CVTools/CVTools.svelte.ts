@@ -1,5 +1,5 @@
 import { Cable, Library, ListTree, Variable } from "@lucide/svelte";
-import { StateNavigator } from "./index.svelte";
+import { StateNavigator } from "../index.svelte";
 import CVToolsInterface from "$lib/components/plumber/CVToolsInterface.svelte";
 import CVToolsVariables from "$lib/components/plumber/CVToolsVariables.svelte";
 import CVToolsLibrary from "$lib/components/plumber/CVToolsLibrary.svelte";

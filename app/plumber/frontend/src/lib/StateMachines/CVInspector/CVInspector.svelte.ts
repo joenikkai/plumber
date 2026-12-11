@@ -1,6 +1,6 @@
 import { CVINSPECTOR } from "$lib/models/constants.data";
 import { ChartRadar, ClipboardClock, Database, ImagePlay, Orbit, SprayCan, SquareArrowRightExit } from "@lucide/svelte";
-import { StateNavigator } from "./index.svelte";
+import { StateNavigator } from "../index.svelte";
 import CVInspectorStyle from "$lib/components/plumber/CVInspectorStyle.svelte";
 import CVInspectorAttributes from "$lib/components/plumber/CVInspectorAttributes.svelte";
 import CVInspectorStatesComponent from "$lib/components/plumber/CVInspectorStates.svelte";
