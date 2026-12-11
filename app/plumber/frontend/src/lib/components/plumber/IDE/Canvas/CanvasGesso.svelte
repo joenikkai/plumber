@@ -64,7 +64,7 @@
         
         if (container && !leaferInstance) {
             leaferInstance = new Leafer({
-                view:window,
+                view: container,
                 width:container.clientWidth,
                 height:container.clientHeight,
             })
