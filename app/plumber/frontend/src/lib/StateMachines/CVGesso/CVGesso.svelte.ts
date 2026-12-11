@@ -1,5 +1,5 @@
 import { Frame, MessageCircle, MousePointer2, PenTool, SplinePointer, SquareTerminal, TextCursor } from "@lucide/svelte";
-import { StateNavigator } from "./index.svelte";
+import { StateNavigator } from "../index.svelte";
 import { CVGESSO } from "$lib/models/constants.data";
 import { Description } from "$lib/components/ui/dialog";
 

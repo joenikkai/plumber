@@ -1,6 +1,6 @@
 <script lang="ts">
     import { CVINSPECTOR } from '$lib/models/constants.data';
-    import { CVInspector } from '$lib/StateMachines/CVInspector.svelte';
+    import { CVInspector } from '$lib/StateMachines/CVInspector/CVInspector.svelte';
     import { onDestroy, onMount, setContext } from 'svelte';
     import Button from '$lib/components/ui/button/button.svelte';
 

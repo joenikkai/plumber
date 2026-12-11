@@ -1,5 +1,5 @@
 import { CircleBounce, HandHeart, LayoutFreeform, MousePointerClick, MoveVertical, Pointer, Rotate3d, SquareSparkles, TrainHighSpeed, WandSparkles } from "@lucide/svelte";
-import { StateNavigator } from "./index.svelte";
+import { StateNavigator } from "../index.svelte";
 import { CVGESSO_DESIGN } from "$lib/models/constants.data";
 
 

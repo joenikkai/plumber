@@ -1,16 +1,15 @@
 <script lang="ts">
     import { CVGESSO, CVGESSO_ACTIONS, CVGESSO_COLLABORATE, CVGESSO_CONTAINER, CVGESSO_CURSOR, CVGESSO_DESIGN, CVGESSO_SHAPES, CVGESSO_TYPOGRAPHY } from '$lib/models/constants.data';
-    import { CVGesso } from '$lib/StateMachines/CVGesso.svelte';
     import { onDestroy, onMount, setContext } from 'svelte';
     import Button from '$lib/components/ui/button/button.svelte';
-    import { CVGessoCursor } from '$lib/StateMachines/CVGesso.Cursor.svelte';
-    import { CVGessoContainer } from '$lib/StateMachines/CVGesso.Container.svelte';
-    import { CVGessoShapes } from '$lib/StateMachines/CVGesso.Shapes.svelte';
-    import { CVGessoDesign } from '$lib/StateMachines/CVGesso.Design.svelte';
-    import { CVGessoCollaborate } from '$lib/StateMachines/CVGesso.Collaborate.svelte';
+    import { CVGessoCursor } from '$lib/StateMachines/CVGesso/CVGesso.Cursor.svelte';
+    import { CVGessoContainer } from '$lib/StateMachines/CVGesso/CVGesso.Container.svelte';
+    import { CVGessoShapes } from '$lib/StateMachines/CVGesso/CVGesso.Shapes.svelte';
+    import { CVGessoDesign } from '$lib/StateMachines/CVGesso/CVGesso.Design.svelte';
+    import { CVGessoCollaborate } from '$lib/StateMachines/CVGesso/CVGesso.Collaborate.svelte';
+    import { CVGessoTypography } from '$lib/StateMachines/CVGesso/CVGesso.Typography.svelte';
     import { CVGessoActions } from '$lib/StateMachines/CVGesso/CVGesso.Actions.svelte';
-    import { CVGessoTypography } from '$lib/StateMachines/CVGesso.Typography.svelte';
-    import type { StateNavigator } from '$lib/StateMachines/index.svelte';
+    import { CVGesso } from '$lib/StateMachines/CVGesso/CVGesso.svelte';
 
     let gesso = new CVGesso();
     let cursor = new CVGessoCursor();

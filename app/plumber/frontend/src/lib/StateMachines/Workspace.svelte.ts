@@ -1,12 +1,12 @@
 import { WORKSPACE } from "$lib/models/constants.data";
 import { FileText, GitGraph, Pen, Plus, Settings2, Vault } from "@lucide/svelte";
 import { StateNavigator } from "./index.svelte";
-import WorkspaceHome from "$lib/components/plumber/WorkspaceHome.svelte";
-import WorkspaceArch from "$lib/components/plumber/WorkspaceArch.svelte";
-import WorkspaceDocs from "$lib/components/plumber/WorkspaceDocs.svelte";
-import WorkspaceVault from "$lib/components/plumber/WorkspaceVault.svelte";
-import WorkspaceVersion from "$lib/components/plumber/WorkspaceVersion.svelte";
-import WorkspaceSettings from "$lib/components/plumber/WorkspaceSettings.svelte";
+import WorkspaceHome from "$lib/components/plumber/IDE/Workspace/WorkspaceHome.svelte";
+import WorkspaceArch from "$lib/components/plumber/IDE/Workspace/WorkspaceArch.svelte";
+import WorkspaceDocs from "$lib/components/plumber/IDE/Workspace/WorkspaceDocs.svelte";
+import WorkspaceVault from "$lib/components/plumber/IDE/Workspace/WorkspaceVault.svelte";
+import WorkspaceVersion from "$lib/components/plumber/IDE/Workspace/WorkspaceVersion.svelte";
+import WorkspaceSettings from "$lib/components/plumber/IDE/Workspace/WorkspaceSettings.svelte";
 
 
 type WorkspaceState_t = 

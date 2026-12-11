@@ -1,6 +1,6 @@
 import { Frame, Slice, Square } from "@lucide/svelte";
-import { StateNavigator } from "./index.svelte";
 import { CVGESSO_CONTAINER } from "$lib/models/constants.data";
+import { StateNavigator } from "../index.svelte";
 
 
 type CanvasGessoState_t = "frame"

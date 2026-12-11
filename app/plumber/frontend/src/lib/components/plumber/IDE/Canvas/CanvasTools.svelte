@@ -1,6 +1,6 @@
 <script lang="ts">
     import { CVTOOLS } from "$lib/models/constants.data";
-    import { CVTools } from "$lib/StateMachines/CVTools.svelte";
+    import { CVTools } from "$lib/StateMachines/CVTools/CVTools.svelte";
     import { onDestroy, onMount, setContext } from "svelte";
     import Button from "$lib/components/ui/button/button.svelte";
 

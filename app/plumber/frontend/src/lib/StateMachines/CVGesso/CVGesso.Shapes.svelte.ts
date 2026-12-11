@@ -1,5 +1,5 @@
 import { Ellipse, PenTool, RectangleHorizontal, Spline, Star, VectorPolygon } from "@lucide/svelte";
-import { StateNavigator } from "./index.svelte";
+import { StateNavigator } from "../index.svelte";
 import {CVGESSO_SHAPES } from "$lib/models/constants.data";
 
 
