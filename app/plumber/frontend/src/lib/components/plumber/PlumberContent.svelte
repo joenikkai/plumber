@@ -1,6 +1,6 @@
 <script lang="ts">
-    import ContentToggle from "./ContentToggle.svelte";
-    import ContentView from "./ContentView.svelte";
+    import ContentToggle from "$lib/components/plumber/IDE/ContentToggle.svelte";
+    import ContentView from "$lib/components/plumber/IDE/ContentView.svelte";
 
 </script>
 <section
