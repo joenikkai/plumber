@@ -11,7 +11,7 @@
     import { CVGessoActions } from '$lib/StateMachines/CVGesso/CVGesso.Actions.svelte';
     import { CVGesso } from '$lib/StateMachines/CVGesso/CVGesso.svelte';
     import {Leafer,Rect} from "leafer-ui"
-    import { BuildTree, type UINode } from '$lib/canvas/index.svelte';
+    import {  BuildUITree, type UINode } from '$lib/canvas/index.svelte';
 
 
     let ui_tree = getContext<UINode>(UITREE);
@@ -70,7 +70,7 @@
                 width:container.clientWidth,
                 height:container.clientHeight,
             })
-            let group = BuildTree(ui_tree);
+            let group = BuildUITree(ui_tree);
             leaferInstance.add(group);
         }
 
