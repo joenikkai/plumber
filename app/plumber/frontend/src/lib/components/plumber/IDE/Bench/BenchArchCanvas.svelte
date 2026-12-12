@@ -34,11 +34,14 @@
         id:"app",
         x:0,
         y:0,
-        width:100,
-        height:100,
+        width:400,
+        height:400,
         background:"#aaa",
         borderRaduis:16,
-        children:[]
+        children:[
+            {tag:"div",x:0,y:0,width:100,height:100,background:"blue",borderRaduis:8,children:["I am a blue box"]},
+            {tag:"div",x:100,y:100,width:100,height:100,background:"brown",borderRaduis:8,children:["I am a brown box"]},
+        ]
     });
     // TODO: add a function to retrieve and save this data.
 

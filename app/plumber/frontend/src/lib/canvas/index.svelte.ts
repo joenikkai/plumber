@@ -1,4 +1,5 @@
 import { Box, Text } from "leafer-ui";
+import { backInOut } from "svelte/easing";
 
 export type UINode = string | number  | {
     tag:string;
@@ -17,21 +18,28 @@ export type UINode = string | number  | {
 };
 
 
-export function BuildTree(ui_tree: UINode,){
-    let root_node = new Box({x:0,y:0});
+
+export function BuildUITree(ui_tree: UINode, parent_node?:Box) {
+    let node = new Box({x:0,y:0});
     if (typeof ui_tree === 'string' || typeof ui_tree === 'number') {
         let text = new Text({x:0,y:0,text:ui_tree.toString()});
-        root_node.add(text)
+        node.add(text)
     } else {
-        root_node.x = ui_tree.x;
-        root_node.y = ui_tree.y;
-        root_node.width = ui_tree.width;
-        root_node.height = ui_tree.height;
-        root_node.cornerRadius = ui_tree.borderRaduis;
-        root_node.x = ui_tree.x;
-        root_node.x = ui_tree.x;
-        
-    }
+        node.x = ui_tree.x;
+        node.y = ui_tree.y;
+        node.width = ui_tree.width;
+        node.height = ui_tree.height;
+        node.fill = ui_tree.background;
+        node.cornerRadius = ui_tree.borderRaduis;
+        node.x = ui_tree.x;
+        node.x = ui_tree.x;
 
-    return root_node;
+        for (const ui_node of ui_tree.children) {
+            BuildUITree(ui_node,node);
+        }
+    }
+    if (parent_node) {
+        parent_node.add(node)
+    }
+    return parent_node ?? node;
 }
