@@ -1,8 +1,11 @@
 <script lang="ts">
+    import type { UINode } from '$lib/canvas/index.svelte';
     import { InteractiveWidth } from '$lib/models/interactive.svelte';
+    import { setContext } from 'svelte';
     import CanvasGesso from '../Canvas/CanvasGesso.svelte';
     import CanvasInspector from '../Canvas/CanvasInspector.svelte';
     import CanvasTools from '../Canvas/CanvasTools.svelte';
+    import { UITREE } from '$lib/models/constants.data';
 
 
 
@@ -24,6 +27,22 @@
         HandleToolsWidth.SetBounds(minPx, maxPx);
         HandleInspectorWidth.SetBounds(minPx, maxPx);
     });
+
+
+    let UITree = $state<UINode>({
+        tag:"root",
+        id:"app",
+        x:0,
+        y:0,
+        width:100,
+        height:100,
+        background:"#aaa",
+        borderRaduis:16,
+        children:[]
+    });
+    // TODO: add a function to retrieve and save this data.
+
+    setContext(UITREE,UITree);
 </script>
 
 <section class="w-full h-full flex gap-1" bind:clientWidth={containerW} >
