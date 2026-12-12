@@ -1,6 +1,6 @@
 <script lang="ts">
-    import { CVGESSO, CVGESSO_ACTIONS, CVGESSO_COLLABORATE, CVGESSO_CONTAINER, CVGESSO_CURSOR, CVGESSO_DESIGN, CVGESSO_SHAPES, CVGESSO_TYPOGRAPHY } from '$lib/models/constants.data';
-    import { onDestroy, onMount, setContext } from 'svelte';
+    import { CVGESSO, CVGESSO_ACTIONS, CVGESSO_COLLABORATE, CVGESSO_CONTAINER, CVGESSO_CURSOR, CVGESSO_DESIGN, CVGESSO_SHAPES, CVGESSO_TYPOGRAPHY, UITREE } from '$lib/models/constants.data';
+    import { getContext, onDestroy, onMount, setContext } from 'svelte';
     import Button from '$lib/components/ui/button/button.svelte';
     import { CVGessoCursor } from '$lib/StateMachines/CVGesso/CVGesso.Cursor.svelte';
     import { CVGessoContainer } from '$lib/StateMachines/CVGesso/CVGesso.Container.svelte';
@@ -11,11 +11,13 @@
     import { CVGessoActions } from '$lib/StateMachines/CVGesso/CVGesso.Actions.svelte';
     import { CVGesso } from '$lib/StateMachines/CVGesso/CVGesso.svelte';
     import {Leafer,Rect} from "leafer-ui"
+    import { BuildTree, type UINode } from '$lib/canvas/index.svelte';
 
 
+    let ui_tree = getContext<UINode>(UITREE);
 
-   let container:HTMLDivElement;
-   let leaferInstance:Leafer|undefined;
+    let container:HTMLDivElement;
+    let leaferInstance:Leafer|undefined;
 
     let gesso = new CVGesso();
     let cursor = new CVGessoCursor();
@@ -68,15 +70,8 @@
                 width:container.clientWidth,
                 height:container.clientHeight,
             })
-            const rect = new Rect({
-                x: 100,
-                y: 100,
-                width: 200,
-                height: 200,
-                fill: '#32cd79',
-                draggable: true,
-            });
-            leaferInstance.add(rect);
+            let group = BuildTree(ui_tree);
+            leaferInstance.add(group);
         }
 
         return () => {
@@ -101,7 +96,7 @@ overflow-hidden
 ">
     {@render FloatingKit()}
     {@render ActiveToolToggle()}
-    <div class="w-full h-full overflow-hidden top-0 left-0" id="gesso" bind:this={container}></div>
+    <div class="w-full h-full overflow-hidden top-0 left-0 flex justify-center items-center" id="gesso" bind:this={container}></div>
 </section>
 
 {#snippet FloatingKit()}
