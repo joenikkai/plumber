@@ -30,6 +30,7 @@
         "@fazelstudio/codemirror-lang-c": "^0.1.0",
         "@fontsource-variable/jetbrains-mono": "^5.3.0",
         "@fontsource/inter": "^5.3.0",
+        "@leafer-in/viewport": "^2.3.5",
         "@leafer-ui/core": "^2.3.4",
         "@leafer-ui/draw": "^2.3.4",
         "@tanstack/table-core": "^9.3.1",
