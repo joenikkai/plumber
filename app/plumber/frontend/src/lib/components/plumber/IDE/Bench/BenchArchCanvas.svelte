@@ -38,6 +38,7 @@
         children: [
             {
                 tag: "div",
+                id:"header",
                 x: 0,
                 y: 0,
                 width: 100,
@@ -48,6 +49,7 @@
             },
             {
                 tag: "div",
+                id:"body",
                 x: 100,
                 y: 100,
                 width: 100,
@@ -76,7 +78,6 @@
     <div
         class="border border-neutral-800 rounded-md grow shrink min-w-0"
         id="canvas_view_port"
-        style="min-width:{(containerW - GAP_PX) * MIN_FRAC}px;"
     >
         <CanvasGesso />
     </div>

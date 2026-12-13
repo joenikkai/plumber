@@ -3,7 +3,7 @@ import { Box, Text } from "leafer-ui";
 
 export type UINode = string | number | {
     tag: string;
-    id?: string;
+    id: string;
 
     x: number;
     y: number;
@@ -14,32 +14,29 @@ export type UINode = string | number | {
 
     borderRadius?: number;
 
+    color?:string;
+
     children: UINode[];
 };
 
 
 
-export function BuildUITree(ui_tree: UINode, parent_node?: Box) {
-    let node = new Box({ x: 0, y: 0, editable: true, hitChildren: false,shadow:10,innerShadow:10, });
-    if (typeof ui_tree === 'string' || typeof ui_tree === 'number') {
-        let text = new Text({ x: 0, y: 0, text: ui_tree.toString() });
-        node.add(text)
-    } else {
-        node.x = ui_tree.x;
-        node.y = ui_tree.y;
-        node.width = ui_tree.width;
-        node.height = ui_tree.height;
-        node.fill = ui_tree.background;
-        node.cornerRadius = ui_tree.borderRadius;
-        node.x = ui_tree.x;
-        node.x = ui_tree.x;
-
-        for (const ui_node of ui_tree.children) {
-            BuildUITree(ui_node, node);
+export function BuildUITree(node: UINode) {
+    if (typeof node === 'string' || typeof node === 'number' ) {
+        return new Text({text:node});
+    }
+    let box = new Box({
+        x: node.x,
+        y: node.y,
+        width: node.width,
+        height:node.height,
+        fill: node.background,
+        cornerRadius: node.borderRadius,
+    });
+    if (node.children.length > 0) {
+        for (const child of node.children) {
+            box.add(BuildUITree(child));
         }
     }
-    if (parent_node) {
-        parent_node.add(node)
-    }
-    return node;
+    return box;
 }

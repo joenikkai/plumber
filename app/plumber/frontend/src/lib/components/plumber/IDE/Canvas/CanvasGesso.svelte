@@ -77,6 +77,27 @@
     ];
     onMount(() => {
         state_machines.map((mach) => mach.cls.DeserializeState());
+
+        let ro = new ResizeObserver(() => {
+            if (!leaferInstance) {
+                leaferInstance = new App({
+                view: container,
+                width: containerWidth,
+                height: containerHeight,
+                editor: {},
+                });
+                return;
+            }
+            leaferInstance.width = container.clientWidth;
+            leaferInstance.height = container.clientHeight;
+        });
+        ro.observe(container);
+
+        return () => {
+            ro.disconnect();
+            leaferInstance?.destroy();
+            leaferInstance = undefined;
+        }
     });
 
     $effect(() => {
@@ -85,26 +106,14 @@
          */
         state_machines.map((mach) => mach.cls.SerializeState());
 
-        if (!container) {return;}
-        if (!leaferInstance) {
-            leaferInstance = new App({
-            view: container,
-            width: containerWidth,
-            height: containerHeight,
-            editor: {},
-        });
-        }
-
-        // if (leaferInstance.width !== container.clientWidth) {leaferInstance.width = container.clientWidth;}
-        // if (leaferInstance.height !== container.clientHeight) {leaferInstance.height = container.clientHeight;}
+        if (!container || !leaferInstance) {return;}
 
         let group = BuildUITree(ui_tree);
         leaferInstance.tree.add(group);
 
         return () => {
             if (leaferInstance) {
-                leaferInstance.destroy();
-                leaferInstance = undefined;
+                leaferInstance.tree.clear();
             }
         };
     });
