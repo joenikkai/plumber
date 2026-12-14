@@ -17,6 +17,6 @@ export const CVGESSO_TYPOGRAPHY = "cvgesso_typography";
 export const CVGESSO_COLLABORATE = "cvgesso_collaborate";
 export const CVGESSO_ACTIONS = "cvgesso_actions";
 
-export const UITREE = "uitree";
+export const UI_IR = "ui_ir";
 
 export const MAX_NO_PROJECTS = 100;
