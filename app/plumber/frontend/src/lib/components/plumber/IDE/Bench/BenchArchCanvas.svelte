@@ -1,30 +1,15 @@
 <script lang="ts">
     import type { UINode } from "$lib/canvas/index.svelte";
-    import { InteractiveWidth } from "$lib/models/interactive.svelte";
+    import { ThreePanelLayout, type ChildID } from "$lib/models/interactive.svelte";
     import { setContext } from "svelte";
     import CanvasGesso from "../Canvas/CanvasGesso.svelte";
     import CanvasInspector from "../Canvas/CanvasInspector.svelte";
     import CanvasTools from "../Canvas/CanvasTools.svelte";
     import { UITREE } from "$lib/models/constants.data";
 
-    const HandleToolsWidth = new InteractiveWidth("tools", 1);
-    const HandleInspectorWidth = new InteractiveWidth("inspector", -1);
+    const Layout = new ThreePanelLayout();
+    const [tools,gesso,inspector] = Layout.ChildIDs;
 
-    let containerW = $state(0);
-
-    // gap-1 = 0.25rem = 4px, two gaps between three columns.
-    const GAP_PX = 8;
-    const MIN_FRAC = 0.2;
-    const MAX_FRAC = 0.4;
-
-    $effect(() => {
-        if (containerW <= 0) return;
-        const avail = Math.max(0, containerW - GAP_PX);
-        const minPx = avail * MIN_FRAC;
-        const maxPx = avail * MAX_FRAC;
-        HandleToolsWidth.SetBounds(minPx, maxPx);
-        HandleInspectorWidth.SetBounds(minPx, maxPx);
-    });
 
     let UITree = $state<UINode>({
         tag: "root",
@@ -65,34 +50,43 @@
     setContext(UITREE, UITree);
 </script>
 
-<section class="w-full h-full flex gap-1" bind:clientWidth={containerW}>
+<section class="w-full h-full flex gap-1" bind:clientWidth={Layout.ParentWidth}>
     <div
-        class="border border-neutral-800 rounded-md relative overflow-hidden shrink-0"
-        id={HandleToolsWidth.ParentID}
-        style="width:{HandleToolsWidth.Width}px;"
-    >
-        {@render DragBar("right-0", HandleToolsWidth)}
+        class="
+        border border-neutral-800 
+        rounded-md relative overflow-hidden 
+        shrink-0"
+        id={tools}
+        style:width="{Layout.ToolsWidth}px"
+        bind:clientWidth={Layout.ToolsWidth}>
+        {@render DragBar("right-0", tools)}
         <CanvasTools />
     </div>
 
     <div
-        class="border border-neutral-800 rounded-md grow shrink min-w-0"
-        id="canvas_view_port"
-    >
+        class="
+        border border-neutral-800
+        rounded-md grow
+        shrink-0"
+        id={gesso}>
         <CanvasGesso />
     </div>
 
     <div
-        class="border border-neutral-800 rounded-md relative overflow-hidden shrink-0"
-        id={HandleInspectorWidth.ParentID}
-        style="width:{HandleInspectorWidth.Width}px;"
-    >
-        {@render DragBar("left-0", HandleInspectorWidth)}
+        class="
+        border border-neutral-800 
+        rounded-md relative 
+        overflow-hidden 
+        shrink-0"
+        id={inspector}
+        style:width="{Layout.InspectorWidth}px"
+        bind:clientWidth={Layout.InspectorWidth}>
+        {@render DragBar("left-0", inspector)}
         <CanvasInspector />
     </div>
 </section>
 
-{#snippet DragBar(_custom_twcss: string, hw: InteractiveWidth)}
+{#snippet DragBar(_custom_twcss: string, id: ChildID)}
     <button
         class="
             h-full w-2
@@ -106,10 +100,10 @@
             {_custom_twcss}
         "
         aria-label="Resize panel"
-        onpointerdown={hw.HandlePointerDown}
-        onpointermove={hw.HandlePointerMove}
-        onpointerup={hw.HandlePointerUp}
-        onpointercancel={hw.HandlePointerCancel}
+        onpointerdown={ (e) => Layout.HandlePointerDown(e,id)}
+        onpointermove={ (e) => Layout.HandlePointerMove(e,id)}
+        onpointerup={ (e) => Layout.HandlePointerUp(e,id)}
+        onpointercancel={ (e) => Layout.HandlePointerCancel(e,id)}
     >
         <div class="w-1 h-1 rounded-full bg-neutral-300"></div>
         <div class="w-1 h-1 rounded-full bg-neutral-300"></div>
