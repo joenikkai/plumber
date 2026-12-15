@@ -7,7 +7,6 @@ type CanvasGessoState_t = "rectangle"
     | "ellipse"
     | "line"
     | "polygon"
-    | "star"
     | "vector"
 ; 
 const CanvasGessoStates:CanvasGessoState_t[] = [
@@ -15,7 +14,6 @@ const CanvasGessoStates:CanvasGessoState_t[] = [
     "ellipse",
     "line",
     "polygon",
-    "star",
     "vector",
 ] as const;
 
@@ -24,7 +22,6 @@ const ResourceMap = {
     "ellipse":   { Icon: Ellipse,             Description: "Draw an ellipse",},
     "line":      { Icon: Spline,              Description: "Draw a line",},
     "polygon":   { Icon: VectorPolygon,       Description: "Draw a polygon",},
-    "star":      { Icon: Star,                Description: "Draw a star",},
     "vector":    { Icon: PenTool,             Description: "Draw a vector",},
 };
 
