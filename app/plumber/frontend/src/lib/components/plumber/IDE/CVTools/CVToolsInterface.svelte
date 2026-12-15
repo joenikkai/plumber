@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { toTreeData, type UINode } from "$lib/canvas/index.svelte";
+    import { type UINode } from "$lib/canvas/index.svelte";
     import { UINODE } from "$lib/models/constants.data";
     import { Tree } from "@huyhoaqtr/shadcn-tree";
     import { getContext } from "svelte";

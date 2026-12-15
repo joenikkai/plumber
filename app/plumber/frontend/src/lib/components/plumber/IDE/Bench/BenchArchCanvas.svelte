@@ -6,45 +6,13 @@
     import CanvasTools from "../Canvas/CanvasTools.svelte";
     import { type UINode } from "$lib/canvas/index.svelte";
     import { UINODE } from "$lib/models/constants.data";
+    import { CreateRootNode } from "$lib/canvas/create.svelte";
 
     const Layout = new ThreePanelLayout();
     const [tools,gesso,inspector] = Layout.ChildIDs;
 
 
-    let UITree = $state<UINode>({
-        tag: "root",
-        id: "app",
-        x: 0,
-        y: 0,
-        width: 400,
-        height: 400,
-        background: "#aaa",
-        borderRadius: 16,
-        children: [
-            {
-                tag: "div",
-                id:"header",
-                x: 0,
-                y: 0,
-                width: 100,
-                height: 100,
-                background: "blue",
-                borderRadius: 8,
-                children: ["I am a blue box"],
-            },
-            {
-                tag: "div",
-                id:"body",
-                x: 100,
-                y: 100,
-                width: 100,
-                height: 100,
-                background: "brown",
-                borderRadius: 8,
-                children: ["I am a brown box"],
-            },
-        ],
-    });
+    let UITree = $state<UINode>(CreateRootNode());
     // TODO: add a function to retrieve and save this data.
 
 

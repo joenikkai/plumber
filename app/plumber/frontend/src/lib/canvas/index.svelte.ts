@@ -9,22 +9,22 @@ import { Box, Text } from "leafer-ui";
 /**
  * Geometric Desription
  */
- type UIDescription = string | number | {
+type UIDescription = string | number | {
     tag: string;
     id: string;
 
-    x: number;
-    y: number;
+    x?: number;
+    y?: number;
 
-    width: number;
-    height: number;
-    background: string;
+    width?: number;
+    height?: number;
+    background?: string;
 
     borderRadius?: number;
 
     color?:string;
 
-    children: UINode[];
+    children?: UINode[];
 };
 
 export interface UINode {
@@ -49,7 +49,7 @@ export function BuildUITree(node: UINode) {
         fill: Description.background,
         cornerRadius: Description.borderRadius,
     });
-    if (Description.children.length > 0) {
+    if (Description.children && Description.children.length > 0) {
         for (const child of Description.children) {
             box.add(BuildUITree(child));
         }
@@ -57,15 +57,15 @@ export function BuildUITree(node: UINode) {
     return box;
 }
 
-export function toTreeData(nodes: UINode[]): TreeDataItem[] {
-    return nodes.map((node, index) => {
-        if (typeof node === "string" || typeof node === "number") {
-        return { id: `leaf-${index}`, name: String(node) };
-        }
-        return {
-        id: node.id,
-        name: `${node.tag} (${node.id})`, // Customize the display name
-        children: toTreeData(node.children),
-        };
-    });
-}
+// export function toTreeData(nodes: UINode[]): TreeDataItem[] {
+//     return nodes.map((node, index) => {
+//         if (typeof node === "string" || typeof node === "number") {
+//         return { id: `leaf-${index}`, name: String(node) };
+//         }
+//         return {
+//         id: node.id,
+//         name: `${node.tag} (${node.id})`, // Customize the display name
+//         children: toTreeData(node.children),
+//         };
+//     });
+// }
