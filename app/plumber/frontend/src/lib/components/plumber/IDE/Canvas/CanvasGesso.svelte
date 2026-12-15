@@ -8,7 +8,7 @@
         CVGESSO_DESIGN,
         CVGESSO_SHAPES,
         CVGESSO_TYPOGRAPHY,
-        UITREE,
+        UINODE,
     } from "$lib/models/constants.data";
     import { getContext, onDestroy, onMount, setContext } from "svelte";
     import Button from "$lib/components/ui/button/button.svelte";
@@ -21,10 +21,10 @@
     import { CVGessoActions } from "$lib/StateMachines/CVGesso/CVGesso.Actions.svelte";
     import { CVGesso } from "$lib/StateMachines/CVGesso/CVGesso.svelte";
     import { App } from "leafer-ui";
-    import { BuildUITree, type UINode } from "$lib/canvas/index.svelte";
     import "@leafer-in/viewport";
+    import { BuildUITree, type UINode} from "$lib/canvas/index.svelte";
 
-    let ui_tree = getContext<UINode>(UITREE);
+    let ui_tree:UINode = getContext<UINode>(UINODE);
 
     let container: HTMLDivElement;
     let containerWidth = $state<number>(100)
@@ -90,9 +90,10 @@
             }
             leaferInstance.width = container.clientWidth;
             leaferInstance.height = container.clientHeight;
+            leaferInstance.tree.add(BuildUITree(ui_tree))
         });
-        ro.observe(container);
 
+        ro.observe(container);
         return () => {
             ro.disconnect();
             leaferInstance?.destroy();
@@ -105,21 +106,15 @@
          * save state
          */
         state_machines.map((mach) => mach.cls.SerializeState());
+    });
 
-        if (!container || !leaferInstance) {return;}
-
-        let group = BuildUITree(ui_tree);
-        leaferInstance.tree.add(group);
-
+    onDestroy(() => {
+        state_machines.map((mach) => mach.cls.SerializeState());
         return () => {
             if (leaferInstance) {
                 leaferInstance.tree.clear();
             }
         };
-    });
-
-    onDestroy(() => {
-        state_machines.map((mach) => mach.cls.SerializeState());
     });
     setContext(CVGESSO, gesso);
 

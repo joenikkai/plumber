@@ -4,14 +4,14 @@
     import CanvasGesso from "../Canvas/CanvasGesso.svelte";
     import CanvasInspector from "../Canvas/CanvasInspector.svelte";
     import CanvasTools from "../Canvas/CanvasTools.svelte";
-    import { UI_IR } from "$lib/models/constants.data";
-    import { HandleUserInterface } from "$lib/canvas/index.svelte";
+    import { type UINode } from "$lib/canvas/index.svelte";
+    import { UINODE } from "$lib/models/constants.data";
 
     const Layout = new ThreePanelLayout();
     const [tools,gesso,inspector] = Layout.ChildIDs;
 
 
-    let UITree = new HandleUserInterface({
+    let UITree = $state<UINode>({
         tag: "root",
         id: "app",
         x: 0,
@@ -46,8 +46,8 @@
         ],
     });
     // TODO: add a function to retrieve and save this data.
+    setContext(UINODE,UITree);
 
-    setContext(UI_IR, UITree);
 </script>
 
 <section class="w-full h-full flex gap-1" bind:clientWidth={Layout.ParentWidth}>
