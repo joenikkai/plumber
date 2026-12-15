@@ -46,6 +46,14 @@
         ],
     });
     // TODO: add a function to retrieve and save this data.
+
+
+    console.log( "is dragging", Layout.IsDragging);
+    console.log( "tools width", Layout.ToolsWidth);
+    console.log( "gesso width", Layout.GessoWidth);
+    console.log( "inspector width", Layout.InspectorWidth);
+    console.log( "parent width", Layout.ParentWidth);
+
     setContext(UINODE,UITree);
 
 </script>
@@ -55,10 +63,9 @@
         class="
         border border-neutral-800 
         rounded-md relative overflow-hidden 
-        shrink-0"
+        shrink"
         id={tools}
-        style:width="{Layout.ToolsWidth}px"
-        bind:clientWidth={Layout.ToolsWidth}>
+        style:width="{Layout.ToolsWidth}px">
         {@render DragBar("right-0", tools)}
         <CanvasTools />
     </div>
@@ -66,21 +73,21 @@
     <div
         class="
         border border-neutral-800
-        rounded-md grow
+        rounded-md
         shrink-0"
-        id={gesso}>
+        id={gesso}
+        style:width="{Layout.GessoWidth}px">
         <CanvasGesso />
     </div>
 
     <div
         class="
-        border border-neutral-800 
+        border border-neutral-800
         rounded-md relative 
         overflow-hidden 
         shrink-0"
         id={inspector}
-        style:width="{Layout.InspectorWidth}px"
-        bind:clientWidth={Layout.InspectorWidth}>
+        style:width="{Layout.InspectorWidth}px">
         {@render DragBar("left-0", inspector)}
         <CanvasInspector />
     </div>

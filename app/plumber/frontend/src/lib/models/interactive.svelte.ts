@@ -3,7 +3,10 @@ export type ChildID = "tools" | "gesso" | "inspector";
 type HTMLPointerEvent = PointerEvent & {
     currentTarget: EventTarget & HTMLButtonElement;
 };
-
+interface HandleNumber { 
+    get: () => number;
+    set: (w: number) => void;
+};
 export class ThreePanelLayout {
     #tools_width = $state(280);
     #gesso_width = $state(280);
@@ -16,8 +19,8 @@ export class ThreePanelLayout {
     #handle: HTMLButtonElement | null = null;
     #active_div: ChildID | undefined = $state();
 
-    #minPx = 100;
-    #maxPx = $derived(this.#parent_width * 0.4);
+    #min_px = 100;
+    #max_px = $derived(this.#parent_width * 0.4);
     readonly #gapTotal = 8; // two `gap-1` gaps (0.25rem × 2 @ 16px root);
 
     readonly #parent_id = "canvas" as const;
@@ -25,11 +28,11 @@ export class ThreePanelLayout {
     readonly #gesso_id = "gesso" as const;
     readonly #inspector_id = "inspector" as const;
 
-    readonly #map = new Map<ChildID, { get: () => number; set: (w: number) => void }>([
-        [this.#tools_id,     { get: () => this.#tools_width,     set: (w) => { this.#tools_width = w; } }],
-        [this.#gesso_id,     { get: () => this.#gesso_width,     set: (w) => { this.#gesso_width = w; } }],
-        [this.#inspector_id, { get: () => this.#inspector_width, set: (w) => { this.#inspector_width = w; } }],
-    ]);
+    readonly #map = {
+        "tools":     { get: () => this.#tools_width,     set: (w: number) => { this.#tools_width = w; } },
+        "gesso":     { get: () => this.#gesso_width,     set: (w: number) => { this.#gesso_width = w; } },
+        "inspector": { get: () => this.#inspector_width, set: (w: number) => { this.#inspector_width = w; } },
+    };
 
     get ChildIDs() { return [this.#tools_id, this.#gesso_id, this.#inspector_id] as const; }
     get IsDragging() { return this.#is_dragging; }
@@ -48,11 +51,11 @@ export class ThreePanelLayout {
     }
 
     HandlePointerDown(e: HTMLPointerEvent, id: ChildID) {
-        const entry = this.#map.get(id);
+        const entry:HandleNumber = this.#map[id]!;
         if (!entry) return;
         if (this.#pointerId !== null) return; // one pointer at a time
-
         e.preventDefault();
+
         this.#pointerId = e.pointerId;
         this.#is_dragging = true;
         this.#active_div = id;
@@ -102,17 +105,17 @@ export class ThreePanelLayout {
      *   the opposite outer sibling shrinks next if gesso would hit min
      */
     #applyWidth(targetId: ChildID, desiredWidth: number) {
-        const minW = this.#minPx;
-        const maxW = this.#maxPx;
+        const minW = this.#min_px;
+        const maxW = this.#max_px;
         const gapTotal = this.#gapTotal;
         const parent = this.#parent_width;
 
-        const target = this.#map.get(targetId)!;
+        const target = this.#map[targetId]!;
         const otherId: ChildID | null =
             targetId === this.#tools_id ? this.#inspector_id :
             targetId === this.#inspector_id ? this.#tools_id :
             null;
-        const other = otherId ? this.#map.get(otherId)! : null;
+        const other = otherId ? this.#map[otherId]! : null;
 
         // 1. Clamp the target to its own [min, max]
         let newTarget = Math.min(maxW, Math.max(minW, desiredWidth));
@@ -140,7 +143,7 @@ export class ThreePanelLayout {
 
     /** Re-clamp when the container itself resizes. */
     #reclamp() {
-        const minW = this.#minPx;
+        const minW = this.#min_px;
         const gapTotal = this.#gapTotal;
         const parent = this.#parent_width;
 
