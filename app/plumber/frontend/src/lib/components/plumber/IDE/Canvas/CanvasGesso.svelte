@@ -22,6 +22,7 @@
     import { CVGesso } from "$lib/StateMachines/CVGesso/CVGesso.svelte";
     import { App } from "leafer-ui";
     import "@leafer-in/viewport";
+    import "@leafer-in/editor";
     import { BuildUITree, type UINode} from "$lib/canvas/index.svelte";
 
     let ui_tree:UINode = getContext<UINode>(UINODE);
@@ -90,7 +91,7 @@
             }
             leaferInstance.width = container.clientWidth;
             leaferInstance.height = container.clientHeight;
-            leaferInstance.tree.add(BuildUITree(ui_tree))
+            leaferInstance.tree.add(BuildUITree(ui_tree));
         });
 
         ro.observe(container);

@@ -24,6 +24,7 @@
         "@fazelstudio/codemirror-lang-c": "^0.1.0",
         "@fontsource-variable/jetbrains-mono": "^5.3.0",
         "@fontsource/inter": "^5.3.0",
+        "@leafer-in/editor": "^2.3.5",
         "@leafer-in/viewport": "^2.3.5",
         "@leafer-ui/core": "^2.3.4",
         "@leafer-ui/draw": "^2.3.4",
@@ -163,7 +164,11 @@
 
     "@layerstack/utils": ["@layerstack/utils@2.0.0-next.20", "", { "dependencies": { "d3-array": "^3.2.4", "d3-time": "^3.1.0", "d3-time-format": "^4.1.0" } }, "sha512-/r2ufC9yNrUsT9/txwo8pUKnboQT8PiDaERMOhAcFU6GmmpGfd2kYT/s4JLCfbI4DMnoRzEalN6mfSdfvFAu0A=="],
 
+    "@leafer-in/editor": ["@leafer-in/editor@2.3.5", "", { "peerDependencies": { "@leafer-in/interface": "^2.3.5", "@leafer-in/resize": "^2.3.5", "@leafer-ui/core": "^2.3.5", "@leafer-ui/draw": "^2.3.5", "@leafer-ui/interface": "^2.3.5" } }, "sha512-FPzlAf5CC0/EUIbPpzecqXR+DUxW/Rh8bqpZf2IURTDVTly0ngHNZ0b7/HDPBawJZjgpXR+EfhqfZnjIyzUYzw=="],
+
     "@leafer-in/interface": ["@leafer-in/interface@2.3.5", "", { "peerDependencies": { "@leafer-ui/interface": "^2.3.5", "@leafer/interface": "^2.3.5" } }, "sha512-WwIsYhRMteTYmD1DvqhCCuMn1+fa+SHRDqUVzQN0rPe3Voi/B5rZAd3OQ2aM6snhnMcBZK/L3H/ZVC7IS11Bhg=="],
+
+    "@leafer-in/resize": ["@leafer-in/resize@2.3.5", "", { "peerDependencies": { "@leafer-in/interface": "^2.3.5", "@leafer-ui/draw": "^2.3.5", "@leafer-ui/interface": "^2.3.5" } }, "sha512-y4hRNiiW4FPdJDIPaMEzYze4diTb7CB/IuHhaOlBN5JyM1zG3JO9o6LomxLE8udeyXOReVpdW0QMLmUc7kHlSg=="],
 
     "@leafer-in/viewport": ["@leafer-in/viewport@2.3.5", "", { "peerDependencies": { "@leafer-in/interface": "^2.3.5", "@leafer-ui/core": "^2.3.5", "@leafer-ui/interface": "^2.3.5" } }, "sha512-gX2ISWnhCy9IjXOMyNOABUyqX2QH8RMJq5chrVl7mKiKNxX758mMNJeOyZFa/pUd57AkI/RjsgjoTeCXRvC1pA=="],
 
