@@ -78,7 +78,7 @@ class="w-full h-full flex gap-1">
         <p>Please wait as we get projects.</p>
     {:then Projects} 
         {#each Projects as Project}
-            <p class="select-none">{Project.name}...{Project.path}..{Project.type}</p>
+            <p class="select-none">{JSON.stringify(Project)}</p>
         {/each}
     {:catch error}
         {JSON.stringify(error)}
