@@ -20,7 +20,7 @@ This is a pane that is used to manage projects.
     "libraries":{
         "stdlib":["$signals",],
         "userlib":["#assets",],
-        "external":["@github.com/joenikkai/plumber/previous-code,@somecoder/tic-tac-toe",],
+        "extlib":["@github.com/joenikkai/plumber/previous-code,@somecoder/tic-tac-toe",],
     },
     "output_type":["desktop","web","mobile",],
     // ... incomplete
