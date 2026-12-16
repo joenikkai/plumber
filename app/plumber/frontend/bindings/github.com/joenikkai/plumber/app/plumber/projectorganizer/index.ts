@@ -7,5 +7,7 @@ export {
 };
 
 export type {
-    ProtectMetadata
+    LibrariesUsed,
+    ProjectMap,
+    ProjectMetadata
 } from "./models.js";

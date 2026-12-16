@@ -1,4 +1,4 @@
-package projetorganizer
+package projectorganizer
 
 type ProjectOrganizer struct{}
 

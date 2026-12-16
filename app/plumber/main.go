@@ -6,7 +6,7 @@ import (
 	"log"
 	"time"
 
-	projetorganizer "github.com/joenikkai/plumber/app/plumber/projectorganizer"
+	"github.com/joenikkai/plumber/app/plumber/projectorganizer"
 	"github.com/wailsapp/wails/v3/pkg/application"
 )
 
@@ -40,7 +40,7 @@ func main() {
 		Description: "An app builder",
 		Services: []application.Service{
 			application.NewService(&GreetService{}),
-			application.NewService(&projetorganizer.ProjectOrganizer{}),
+			application.NewService(&projectorganizer.ProjectOrganizer{}),
 		},
 		Assets: application.AssetOptions{
 			Handler: application.AssetFileServerFS(assets),

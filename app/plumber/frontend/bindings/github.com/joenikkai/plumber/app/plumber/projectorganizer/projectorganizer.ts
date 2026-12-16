@@ -9,6 +9,6 @@ import { Call as $Call, CancellablePromise as $CancellablePromise } from "@wails
 // @ts-ignore: Unused imports
 import * as $models from "./models.js";
 
-export function GetRecentProjects(limit: number): $CancellablePromise<$models.ProtectMetadata[] | null> {
+export function GetRecentProjects(limit: number): $CancellablePromise<$models.ProjectMap[] | null> {
     return $Call.ByID(4186854767, limit);
 }
