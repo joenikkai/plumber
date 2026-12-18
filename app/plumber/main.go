@@ -2,6 +2,7 @@ package main
 
 import (
 	"embed"
+	"fmt"
 
 	"log"
 	"time"
@@ -30,7 +31,12 @@ func init() {
 // and starts a goroutine that emits a time-based event every second. It subsequently runs the application and
 // logs any error that might occur.
 func main() {
+	org := projectorganizer.ProjectOrganizer{}
+	if err := org.Organize(); err != nil {
+		fmt.Println(err)
+	}
 
+	db := appdb.AppDB{}
 	// Create a new Wails application by providing the necessary options.
 	// Variables 'Name' and 'Description' are for application metadata.
 	// 'Assets' configures the asset server with the 'FS' variable pointing to the frontend files.
@@ -41,8 +47,8 @@ func main() {
 		Description: "An app builder",
 		Services: []application.Service{
 			application.NewService(&GreetService{}),
-			application.NewService(&projectorganizer.ProjectOrganizer{}),
-			application.NewService(&appdb.AppDB{}),
+			application.NewService(&org),
+			application.NewService(&db),
 		},
 		Assets: application.AssetOptions{
 			Handler: application.AssetFileServerFS(assets),
