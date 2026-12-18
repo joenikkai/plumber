@@ -4,23 +4,23 @@
     import Button from "$lib/components/ui/button/button.svelte";
     import type { Workspace } from "$lib/StateMachines/Workspace.svelte";
     import { getContext } from "svelte";
-    import { GetRecentProjects } from "$bindings/github.com/joenikkai/plumber/app/plumber/projectorganizer/projectorganizer";
+    import { GetRecentProjects } from "$bindings/github.com/joenikkai/plumber/app/plumber/appdb_gen/queries";
 
     let workspace:Workspace = getContext(WORKSPACE);
 
 </script>
 <section
 class="w-full h-full flex gap-1">
-    <div 
+    <div
     class="
-    w-full h-full 
+    w-full h-full
     px-4 py-6
-    
-    max-w-200  
-    border border-neutral-800 
-    rounded-md 
 
-    flex flex-col 
+    max-w-200
+    border border-neutral-800
+    rounded-md
+
+    flex flex-col
 
     gap-4
     items-center">
@@ -30,7 +30,7 @@ class="w-full h-full flex gap-1">
     </div>
     <div class="w-full h-full p-6 border border-neutral-800 rounded-md grow shrink flex flex-col justify-end items-end ">
         {@render RecentProject()}
-    </div>    
+    </div>
 </section>
 
 {#snippet CTA()}
@@ -39,7 +39,7 @@ class="w-full h-full flex gap-1">
         {text:"open project",Icon:Folder},
         {text:"clone project",Icon:GitFork},
     ]}
-    <Button 
+    <Button
     class="
     w-full
     max-w-125
@@ -49,7 +49,7 @@ class="w-full h-full flex gap-1">
     text-neutral-900
 
     hover:bg-neutral-300
-    
+
     active:bg-neutral-500
     active:text-neutral-900
 
@@ -58,12 +58,12 @@ class="w-full h-full flex gap-1">
     title={NewProjectButton.text}><NewProjectButton.Icon/> <span>{NewProjectButton.text}</span></Button>
     <div class="w-full max-w-125 h-fit flex gap-1">
         {#each OtherActions as Action}
-            <Button 
-            class=" 
-            bg-neutral-200 
+            <Button
+            class="
+            bg-neutral-200
             text-neutral-800
 
-            hover:bg-neutral-100  
+            hover:bg-neutral-100
             hover:text-neutral-500
 
             active:text-neutral-100
@@ -76,7 +76,7 @@ class="w-full h-full flex gap-1">
 {#snippet RecentProject()}
     {#await GetRecentProjects(MAX_NO_PROJECTS)}
         <p>Please wait as we get projects.</p>
-    {:then Projects} 
+    {:then Projects}
         {#each Projects as Project}
             <p class="select-none">{JSON.stringify(Project)}</p>
         {/each}

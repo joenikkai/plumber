@@ -5,9 +5,3 @@ import * as ProjectOrganizer from "./projectorganizer.js";
 export {
     ProjectOrganizer
 };
-
-export type {
-    LibrariesUsed,
-    ProjectMap,
-    ProjectMetadata
-} from "./models.js";

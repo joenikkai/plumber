@@ -5,14 +5,6 @@
 // @ts-ignore: Unused imports
 import { Call as $Call, CancellablePromise as $CancellablePromise } from "@wailsio/runtime";
 
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-ignore: Unused imports
-import * as $models from "./models.js";
-
-export function GetRecentProjects(limit: number): $CancellablePromise<$models.ProjectMap[] | null> {
-    return $Call.ByID(4186854767, limit);
-}
-
 export function Organize(): $CancellablePromise<void> {
     return $Call.ByID(1860167327);
 }

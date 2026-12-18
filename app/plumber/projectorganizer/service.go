@@ -6,9 +6,13 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+
+	"github.com/joenikkai/plumber/app/plumber/appdb_gen"
 )
 
-type ProjectOrganizer struct{}
+type ProjectOrganizer struct {
+	queries *appdb_gen.Queries
+}
 
 type LibrariesUsed struct {
 	StdLib  *[]string `json:"stdlib"`
@@ -28,22 +32,19 @@ type ProjectMap struct {
 	Metadata    ProjectMetadata `json:"metadata"`
 }
 
-func (o *ProjectOrganizer) GetRecentProjects(limit int) *[]ProjectMap {
-	var projects []ProjectMap
-	return &projects
-}
-
-func readRootFile(path string) error {
+func readRootFile(path string) (*ProjectMap, error) {
 	b, err := os.ReadFile(path)
 	if err != nil {
-		return err
+		return nil, err
 	}
-	var pm ProjectMetadata
-	if err := json.Unmarshal(b, &pm); err != nil {
-		return err
+	var pm ProjectMap
+	pm.ProjectPath = path
+	if err := json.Unmarshal(b, &pm.ProjectPath); err != nil {
+		return nil, err
 	}
+	fmt.Println("[ DATA ] ", path)
 	fmt.Println("[ DATA ] ", pm)
-	return nil
+	return &pm, nil
 }
 
 func handleWalkdir(path string, entry fs.DirEntry, _err error) error {
