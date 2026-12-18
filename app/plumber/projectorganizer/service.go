@@ -53,9 +53,7 @@ func handleWalkdir(path string, entry fs.DirEntry, _err error) error {
 			return err
 		}
 		if matched {
-			if err := readRootFile(path); err != nil {
-				fmt.Printf("[ ERR ] %s\n", err)
-			}
+			readRootFile(path)
 		}
 	}
 	return nil
