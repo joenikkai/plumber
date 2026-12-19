@@ -58,6 +58,9 @@ func main() {
 		},
 	})
 
+	if err := db.Start(app.Context()); err != nil {
+		panic(err)
+	}
 	// Create a new window with the necessary options.
 	// 'Title' is the title of the window.
 	// 'Mac' options tailor the window when running on macOS.
