@@ -51,32 +51,41 @@ func createLocalBD(db_path string) (*sql.DB, error) {
 func (s *AppDB) Start(ctx context.Context) error {
 	s.ctx = ctx
 
-	// == get local databae path
-	db, err := getLocalDBPath()
+	path, err := getLocalDBPath()
 	if err != nil {
 		return err
 	}
 
-	// == check if database exists ==
-	db_exists := localDBExists(*db)
-	if !db_exists {
-		s.l_db, err = createLocalBD(*db)
+	// mode=rwc: create the file if missing, open it if present.
+	// One code path for first run and subsequent runs; no exists-check race.
+	dsn := fmt.Sprintf(
+		"file:%s?mode=rwc&_journal_mode=WAL&_busy_timeout=5000&_foreign_keys=on",
+		*path,
+	)
+
+	db, err := sql.Open("sqlite", dsn) // driver name per your import (sqlite3 / sqlite)
+	if err != nil {
+		return fmt.Errorf("appdb: open: %w", err)
 	}
 
-	// == initialize schema ==
-	if err = s.RunMigrations(); err != nil {
-		return err
+	// SQLite: one writer at a time.
+	db.SetMaxOpenConns(1)
+	db.SetMaxIdleConns(1)
+
+	// Force the file open/create and validate it before anything uses it.
+	if err := db.PingContext(ctx); err != nil {
+		db.Close()
+		return fmt.Errorf("appdb: ping: %w", err)
 	}
 
-	// == check db health ==
-	if err = s.l_db.Ping(); err != nil {
-		return err
+	s.l_db = db
+
+	if err := s.RunMigrations(); err != nil {
+		db.Close()
+		s.l_db = nil
+		return fmt.Errorf("appdb: migrations: %w", err)
 	}
 
-	// == initialize sqlc queries ==
-	s.LQueries = appdb_gen.New(s.l_db)
-	if s.LQueries == nil {
-		return fmt.Errorf("[ CRIT ] sqlc query struct not initialized\n")
-	}
+	s.LQueries = appdb_gen.New(db)
 	return nil
 }
