@@ -17,9 +17,9 @@ var LOCAL_DB string = "___local.sqlite3"
 Plumber uses environment variables to get paths
 */
 type AppDB struct {
-	ctx       context.Context
-	l_db      *sql.DB // localdb
-	l_queries *appdb_gen.Queries
+	ctx      context.Context
+	l_db     *sql.DB // localdb
+	LQueries *appdb_gen.Queries
 }
 
 func getLocalDBPath() (*string, error) {
@@ -74,8 +74,8 @@ func (s *AppDB) Start(ctx context.Context) error {
 	}
 
 	// == initialize sqlc queries ==
-	s.l_queries = appdb_gen.New(s.l_db)
-	if s.l_queries == nil {
+	s.LQueries = appdb_gen.New(s.l_db)
+	if s.LQueries == nil {
 		return fmt.Errorf("[ CRIT ] sqlc query struct not initialized\n")
 	}
 	return nil

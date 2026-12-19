@@ -1,17 +1,19 @@
 package projectorganizer
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"io/fs"
 	"os"
 	"path/filepath"
 
-	"github.com/joenikkai/plumber/app/plumber/appdb_gen"
+	"github.com/joenikkai/plumber/app/plumber/appdb"
 )
 
 type ProjectOrganizer struct {
-	queries *appdb_gen.Queries
+	ctx *context.Context
+	db  *appdb.AppDB
 }
 
 type LibrariesUsed struct {
@@ -68,5 +70,11 @@ func (o *ProjectOrganizer) Organize() error {
 	if err := filepath.WalkDir(root_path, handleWalkdir); err != nil {
 		return err
 	}
+	return nil
+}
+
+func (o *ProjectOrganizer) Start(ctx context.Context, db appdb.AppDB) error {
+	o.ctx = &ctx
+	o.db = &db
 	return nil
 }
